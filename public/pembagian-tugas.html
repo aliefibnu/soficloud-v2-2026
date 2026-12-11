@@ -1,0 +1,747 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pembagian Tugas Migrasi Angular 22 — SOFICloud</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-muted: #f1f5f9;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --alief: #1d4ed8;
+      --alief-bg: #eff6ff;
+      --gavin: #047857;
+      --gavin-bg: #ecfdf5;
+      --ricky: #6d28d9;
+      --ricky-bg: #f5f3ff;
+      --radius: 12px;
+      --radius-sm: 8px;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 4px 14px rgba(15, 23, 42, 0.04);
+      --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      font-size: 15px;
+      line-height: 1.55;
+      color: var(--text);
+      background: var(--bg);
+    }
+
+    code {
+      font-family: var(--font-mono);
+      font-size: 0.85em;
+      padding: 0.12em 0.38em;
+      border-radius: 4px;
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      word-break: break-word;
+    }
+
+    pre {
+      margin: 1rem 0 0;
+      padding: 0.9rem 1rem;
+      border-radius: var(--radius-sm);
+      background: #0f172a;
+      color: #e2e8f0;
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      line-height: 1.5;
+      overflow-x: auto;
+    }
+
+    .container {
+      inline-size: min(1240px, 100% - 2rem);
+      margin-inline: auto;
+      padding-block: 2rem 4rem;
+    }
+
+    .page-header {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem 1.75rem;
+      box-shadow: var(--shadow);
+      margin-block-end: 1.75rem;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(1.4rem, 2.5vw, 1.9rem);
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+    }
+
+    .section {
+      margin-block-start: 2rem;
+    }
+
+    .section-title {
+      margin: 0 0 0.85rem;
+      font-size: 1.2rem;
+      letter-spacing: -0.01em;
+    }
+
+    details.panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    details.panel > summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 1rem 1.25rem;
+      font-weight: 700;
+      font-size: 0.98rem;
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      user-select: none;
+    }
+
+    details.panel > summary::-webkit-details-marker {
+      display: none;
+    }
+
+    details.panel > summary::before {
+      content: "";
+      inline-size: 0.48rem;
+      block-size: 0.48rem;
+      border-inline-end: 2px solid var(--text-muted);
+      border-block-end: 2px solid var(--text-muted);
+      transform: rotate(-45deg);
+      flex-shrink: 0;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      details.panel > summary::before {
+        transition: transform 0.16s ease;
+      }
+    }
+
+    details.panel[open] > summary::before {
+      transform: rotate(45deg);
+    }
+
+    details.panel > summary:hover {
+      background: var(--surface-muted);
+      border-radius: var(--radius);
+    }
+
+    details.panel[open] > summary:hover {
+      border-end-start-radius: 0;
+      border-end-end-radius: 0;
+    }
+
+    details.panel > summary:focus-visible {
+      outline: 2px solid var(--alief);
+      outline-offset: 2px;
+      border-radius: var(--radius);
+    }
+
+    .panel-body {
+      padding: 1rem 1.25rem 1.25rem;
+      border-block-start: 1px solid var(--border);
+    }
+
+    .filter-input {
+      position: absolute;
+      inline-size: 1px;
+      block-size: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.75rem 1rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      margin-block-end: 1.25rem;
+    }
+
+    .filter-bar__label {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-inline-end: 0.25rem;
+    }
+
+    .filter-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.38rem 0.9rem;
+      border-radius: 8px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-muted);
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .filter-pill:hover {
+      border-color: var(--text-muted);
+    }
+
+    #pic-all:focus-visible ~ .filter-bar label[for="pic-all"],
+    #pic-alief:focus-visible ~ .filter-bar label[for="pic-alief"],
+    #pic-gavin:focus-visible ~ .filter-bar label[for="pic-gavin"],
+    #pic-ricky:focus-visible ~ .filter-bar label[for="pic-ricky"] {
+      outline: 2px solid var(--alief);
+      outline-offset: 2px;
+    }
+
+    #pic-all:checked ~ .filter-bar label[for="pic-all"] {
+      background: var(--text);
+      color: #ffffff;
+      border-color: var(--text);
+    }
+
+    #pic-alief:checked ~ .filter-bar label[for="pic-alief"] {
+      background: var(--alief);
+      color: #ffffff;
+      border-color: var(--alief);
+    }
+
+    #pic-gavin:checked ~ .filter-bar label[for="pic-gavin"] {
+      background: var(--gavin);
+      color: #ffffff;
+      border-color: var(--gavin);
+    }
+
+    #pic-ricky:checked ~ .filter-bar label[for="pic-ricky"] {
+      background: var(--ricky);
+      color: #ffffff;
+      border-color: var(--ricky);
+    }
+
+    #pic-alief:checked ~ .cards-grid .person-card:not([data-pic="alief"]),
+    #pic-gavin:checked ~ .cards-grid .person-card:not([data-pic="gavin"]),
+    #pic-ricky:checked ~ .cards-grid .person-card:not([data-pic="ricky"]) {
+      display: none;
+    }
+
+    #pic-alief:checked ~ .routes-section tbody tr:not([data-pic="alief"]),
+    #pic-gavin:checked ~ .routes-section tbody tr:not([data-pic="gavin"]),
+    #pic-ricky:checked ~ .routes-section tbody tr:not([data-pic="ricky"]) {
+      display: none;
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 1.25rem;
+      align-items: start;
+    }
+
+    .person-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .person-card__head {
+      padding: 1rem 1.25rem;
+      border-block-end: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .person-card[data-pic="alief"] .person-card__head {
+      background: var(--alief-bg);
+      border-block-start: 4px solid var(--alief);
+    }
+
+    .person-card[data-pic="gavin"] .person-card__head {
+      background: var(--gavin-bg);
+      border-block-start: 4px solid var(--gavin);
+    }
+
+    .person-card[data-pic="ricky"] .person-card__head {
+      background: var(--ricky-bg);
+      border-block-start: 4px solid var(--ricky);
+    }
+
+    .person-card__head h3 {
+      margin: 0;
+      font-size: 1.15rem;
+    }
+
+    .person-card__body {
+      padding: 1.15rem 1.25rem 1.35rem;
+    }
+
+    .group-label {
+      margin: 1.1rem 0 0.55rem;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+    }
+
+    .group-label:first-child {
+      margin-block-start: 0;
+    }
+
+    .checklist {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .checklist li label {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.6rem;
+      padding: 0.55rem 0.7rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+
+    .checklist li label:hover {
+      background: var(--surface-muted);
+      border-color: var(--border-strong);
+    }
+
+    .checklist input[type="checkbox"] {
+      margin-block-start: 0.25rem;
+      inline-size: 1rem;
+      block-size: 1rem;
+      accent-color: var(--alief);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .person-card[data-pic="gavin"] .checklist input[type="checkbox"] {
+      accent-color: var(--gavin);
+    }
+
+    .person-card[data-pic="ricky"] .checklist input[type="checkbox"] {
+      accent-color: var(--ricky);
+    }
+
+    .checklist input[type="checkbox"]:checked + span {
+      color: var(--text-muted);
+      text-decoration: line-through;
+    }
+
+    .table-wrap {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow-x: auto;
+      box-shadow: var(--shadow);
+    }
+
+    table {
+      inline-size: 100%;
+      border-collapse: collapse;
+      text-align: start;
+      font-size: 0.9rem;
+    }
+
+    th,
+    td {
+      padding: 0.8rem 1rem;
+      border-block-end: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    thead th {
+      background: var(--surface-muted);
+      font-weight: 700;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    tbody tr:last-child td {
+      border-block-end: none;
+    }
+
+    @media (max-width: 640px) {
+      .page-header {
+        padding: 1.2rem;
+      }
+
+      .cards-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <header class="page-header">
+      <h1>Pembagian Tugas Migrasi Vanilla JS ke Angular 22 — SOFICloud</h1>
+    </header>
+
+    <section class="section" aria-labelledby="phase0-heading">
+      <h2 id="phase0-heading" class="section-title">Fase 0: Setup Fondasi Bersama</h2>
+      <details class="panel" open>
+        <summary>Checklist Setup Awal Sebelum Kerja Paralel</summary>
+        <div class="panel-body">
+          <ul class="checklist">
+            <li>
+              <label>
+                <input type="checkbox">
+                <span>Pindahkan <code>soficloud-v2-2026-bak/dist/assets/</code> dan <code>dist/locales/</code> ke <code>public/</code>.</span>
+              </label>
+            </li>
+            <li>
+              <label>
+                <input type="checkbox">
+                <span>Buat struktur <code>core/</code>, <code>shared/</code>, <code>features/</code> dan daftarkan seluruh lazy-loaded route di <code>src/app/app.routes.ts</code>.</span>
+              </label>
+            </li>
+            <li>
+              <label>
+                <input type="checkbox">
+                <span>Port CSS variables dan base reset dari <code>dist/styles.css</code> ke <code>src/styles.css</code>.</span>
+              </label>
+            </li>
+            <li>
+              <label>
+                <input type="checkbox">
+                <span>Sepakati kontrak <code>&lt;app-dashboard-demo /&gt;</code>, <code>I18nService</code>, <code>ModalDialogComponent</code>, dan <code>TabGroupComponent</code>.</span>
+              </label>
+            </li>
+          </ul>
+          <pre>src/app/
+├── core/
+├── shared/
+└── features/
+    ├── home/
+    ├── company/
+    ├── dashboard-demo/
+    ├── modules/
+    └── operations/</pre>
+        </div>
+      </details>
+    </section>
+
+    <section class="section" aria-labelledby="tasks-heading">
+      <h2 id="tasks-heading" class="section-title">Pembagian Tugas Tim</h2>
+
+      <input class="filter-input" type="radio" name="pic-filter" id="pic-all" checked>
+      <input class="filter-input" type="radio" name="pic-filter" id="pic-alief">
+      <input class="filter-input" type="radio" name="pic-filter" id="pic-gavin">
+      <input class="filter-input" type="radio" name="pic-filter" id="pic-ricky">
+
+      <div class="filter-bar" role="group" aria-label="Filter Programmer">
+        <span class="filter-bar__label">Programmer:</span>
+        <label class="filter-pill" for="pic-all">Semua</label>
+        <label class="filter-pill" for="pic-alief">Alief</label>
+        <label class="filter-pill" for="pic-gavin">Gavin</label>
+        <label class="filter-pill" for="pic-ricky">Ricky</label>
+      </div>
+
+      <div class="cards-grid">
+        <article class="person-card" data-pic="alief">
+          <div class="person-card__head">
+            <h3>Alief</h3>
+          </div>
+          <div class="person-card__body">
+            <h4 class="group-label">Core Infrastructure &amp; Layout</h4>
+            <ul class="checklist">
+              <li>
+                <label>
+                  <input type="checkbox">
+                  <span><strong>I18nService &amp; Pipe Translasi</strong>: load <code>locales/{en,ja,zh-Hans,ar}.json</code> dengan Signals tanpa <code>MutationObserver</code>, dukung <code>?lang=</code>, <code>localStorage</code> SSR-safe, dan <code>dir="rtl"</code> untuk bahasa Arab.</span>
+                </label>
+              </li>
+              <li>
+                <label>
+                  <input type="checkbox">
+                  <span><strong>HeaderComponent &amp; FooterComponent</strong>: mega-menu, mobile nav drawer, status scroll, language picker, skip-link, dan footer.</span>
+                </label>
+              </li>
+              <li>
+                <label>
+                  <input type="checkbox">
+                  <span><strong>Hash-to-Route Redirect</strong>: arahkan URL hash lama ke route Angular baru.</span>
+                </label>
+              </li>
+            </ul>
+
+            <h4 class="group-label">Halaman Home, Profil &amp; Workflow (8 View)</h4>
+            <ul class="checklist">
+              <li>
+                <label>
+                  <input type="checkbox">
+                  <span><strong>HomePage (<code>/</code>)</strong>: industry switcher 5 panel, Hero + Video Dialog (<code>soficloud-brand-film.mp4</code>), slot <code>&lt;app-dashboard-demo /&gt;</code>, Control &amp; Capabilities tabs, Why SOFICloud + Dialog, Customer Logo Reel + pause/play, Pricing, Contact.</span>
+                </label>
+              </li>
+              <li>
+                <label>
+                  <input type="checkbox">
+                  <span><strong>AboutPage (<code>/kenali-soficloud</code>) &amp; CustomersPage (<code>/pelanggan</code>)</strong>: port view <code>about</code> dan <code>customers</code>.</span>
+                </label>
+              </li>
+              <li>
+                <label>
+                  <input type="checkbox">
+                  <span><strong>IndustrySolutionPage</strong>: 1 komponen reusable untuk <code>solusi-trading</code>, <code>solusi-jasa</code>, dan <code>solusi-kustomisasi</code>.</span>
+                </label>
+              </li>
+              <li>
+                <label>
+                  <input type="checkbox">
+                  <span><strong>IntegrationPage &amp; WorkflowApprovalPage</strong>: port <code>end-to-end-integration</code> dan <code>workflow-approval</code> (explorer tabs <code>data-wfa-tab</code> + jump link <code>history</code>/<code>status</code>).</span>
+                </label>
+              </li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="person-card" data-pic="gavin">
+          <div class="person-card__head">
+            <h3>Gavin</h3>
+          </div>
+          <div class="person-card__body">
+            <h4 class="group-label">Interactive Dashboard Demo</h4>
+            <ul class="checklist">
+              <li>
+                <label>
+                  <input type="checkbox">
+                  <span><strong>DashboardDemoComponent (<code>&lt;app-dashboard-demo /&gt;</code>)</strong>: migrasi penuh <code>dashboard-demo.js</code> (631 baris) &amp; <code>dashboard-demo.css</code> (473 baris) ke Signals + <code>@if</code>/<code>@for</code> tanpa manipulasi DOM manual.</span>
+                </label>
+              </li>
+              <li>
+                <label>
+                  <input type="checkbox">
+                  <span><strong>Dataset &amp; Drilldown (<code>#dd-drill</code>)</strong>: pisahkan data <code>sales</code>, <code>income</code>, <code>financePosition</code>, <code>balance</code>, <code>billing</code>, <code>procurement</code> ke file TS strict-typed dan sambungkan <code>Intl.NumberFormat</code> ke <code>I18nService</code>.</span>
+                </label>
+              </li>
+            </ul>
+
+            <h4 class="group-label">Halaman Modul Utama &amp; Kontrol (5 View)</h4>
+            <ul class="checklist">
+              <li>
+                <label>
+                  <input type="checkbox">
+                  <span><strong>FinancialPage (<code>/financial-management</code>)</strong>: port view <code>financial</code>, sub-navigasi, dan accordion <code>.finance-acc</code> berbasis Signal.</span>
+                </label>
+              </li>
+              <li>
+                <label>
+                  <input type="checkbox">
+                  <span><strong>ProcurementPage (<code>/procurement-management</code>)</strong>: port view <code>procurement</code> dan seluruh section pengadaan.</span>
+                </label>
+              </li>
+              <li>
+                <label>
+                  <input type="checkbox">
+                  <span><strong>SalesPage (<code>/sales-management</code>)</strong>: port view <code>sales</code> dan alur order hingga penagihan.</span>
+                </label>
+              </li>
+              <li>
+                <label>
+                  <input type="checkbox">
+                  <span><strong>InventoryPage (<code>/inventory-management</code>)</strong>: port view <code>inventory</code> dan kontrol gudang.</span>
+                </label>
+              </li>
+              <li>
+                <label>
+                  <input type="checkbox">
+                  <span><strong>BusinessControlPage (<code>/real-time-business-control</code>)</strong>: port 7 story section + lightbox preview gambar (<code>data-bc-dialog</code>) memakai <code>ModalDialogComponent</code>.</span>
+                </label>
+              </li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="person-card" data-pic="ricky">
+          <div class="person-card__head">
+            <h3>Ricky</h3>
+          </div>
+          <div class="person-card__body">
+            <h4 class="group-label">Shared UI Primitives</h4>
+            <ul class="checklist">
+              <li>
+                <label>
+                  <input type="checkbox">
+                  <span><strong>ModalDialogComponent (<code>shared/</code>)</strong>: wrapper <code>&lt;dialog&gt;</code> native dengan backdrop close, <code>Esc</code>, <code>showModal()</code>, dan auto-close saat route berubah.</span>
+                </label>
+              </li>
+              <li>
+                <label>
+                  <input type="checkbox">
+                  <span><strong>TabGroupComponent / Directive (<code>shared/</code>)</strong>: pengganti <code>setupTabGroup()</code> dengan keyboard nav dan ARIA WCAG AA.</span>
+                </label>
+              </li>
+            </ul>
+
+            <h4 class="group-label">Halaman Operasional, Proyek &amp; Kontrol (5 View)</h4>
+            <ul class="checklist">
+              <li>
+                <label>
+                  <input type="checkbox">
+                  <span><strong>ManufacturingPage (<code>/manufacturing</code>)</strong>: port view <code>manufacturing</code> beserta sinkronisasi dua arah process-map nodes (<code>data-flow-jump</code>) dan tab panel (<code>data-mfg-tab</code>).</span>
+                </label>
+              </li>
+              <li>
+                <label>
+                  <input type="checkbox">
+                  <span><strong>ProductionControlPage (<code>/production-control</code>)</strong>: port view <code>production</code> dan 6 core capabilities.</span>
+                </label>
+              </li>
+              <li>
+                <label>
+                  <input type="checkbox">
+                  <span><strong>ProjectCostPage (<code>/project-cost-management</code>)</strong>: port view <code>project</code>, dashboard metrik, dan progress <code>&lt;meter&gt;</code>.</span>
+                </label>
+              </li>
+              <li>
+                <label>
+                  <input type="checkbox">
+                  <span><strong>ConstructionPage (<code>/construction</code>)</strong>: refactor 11 step (<code>data-cn-tab</code>), <code>data-cn-control</code>, dan <code>data-cn-report</code> ke array TS + <code>@for</code> serta deep-link step <code>01</code>&ndash;<code>11</code>.</span>
+                </label>
+              </li>
+              <li>
+                <label>
+                  <input type="checkbox">
+                  <span><strong>TransactionControlsPage (<code>/transaction-controls</code>)</strong>: refactor 12 kartu + isi <code>&lt;template&gt;</code> menjadi data TS dan tampilkan di <code>ModalDialogComponent</code> tanpa <code>cloneNode(true)</code>.</span>
+                </label>
+              </li>
+            </ul>
+          </div>
+        </article>
+      </div>
+
+      <div class="section routes-section">
+        <h3 class="section-title">Mapping Hash URL Lama ke Route Angular</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Hash Lama</th>
+                <th>Route Angular</th>
+                <th>PIC</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr data-pic="alief">
+                <td><code>#beranda</code></td>
+                <td><code>/</code></td>
+                <td>Alief (+ <code>&lt;app-dashboard-demo /&gt;</code> Gavin)</td>
+              </tr>
+              <tr data-pic="alief">
+                <td><code>#solusi-trading</code>, <code>#solusi-jasa</code>, <code>#solusi-kustomisasi</code></td>
+                <td><code>/solusi-trading</code>, <code>/solusi-jasa</code>, <code>/solusi-kustomisasi</code></td>
+                <td>Alief</td>
+              </tr>
+              <tr data-pic="alief">
+                <td><code>#pelanggan</code></td>
+                <td><code>/pelanggan</code></td>
+                <td>Alief</td>
+              </tr>
+              <tr data-pic="alief">
+                <td><code>#kenali-soficloud</code> / <code>#apa-itu-soficloud</code></td>
+                <td><code>/kenali-soficloud</code></td>
+                <td>Alief</td>
+              </tr>
+              <tr data-pic="alief">
+                <td><code>#end-to-end-integration</code></td>
+                <td><code>/end-to-end-integration</code></td>
+                <td>Alief</td>
+              </tr>
+              <tr data-pic="alief">
+                <td><code>#workflow-approval</code></td>
+                <td><code>/workflow-approval</code></td>
+                <td>Alief</td>
+              </tr>
+              <tr data-pic="gavin">
+                <td><code>#financial-management</code></td>
+                <td><code>/financial-management</code></td>
+                <td>Gavin</td>
+              </tr>
+              <tr data-pic="gavin">
+                <td><code>#procurement-management</code></td>
+                <td><code>/procurement-management</code></td>
+                <td>Gavin</td>
+              </tr>
+              <tr data-pic="gavin">
+                <td><code>#sales-management</code></td>
+                <td><code>/sales-management</code></td>
+                <td>Gavin</td>
+              </tr>
+              <tr data-pic="gavin">
+                <td><code>#inventory-management</code></td>
+                <td><code>/inventory-management</code></td>
+                <td>Gavin</td>
+              </tr>
+              <tr data-pic="gavin">
+                <td><code>#real-time-business-control</code></td>
+                <td><code>/real-time-business-control</code></td>
+                <td>Gavin</td>
+              </tr>
+              <tr data-pic="ricky">
+                <td><code>#manufacturing</code></td>
+                <td><code>/manufacturing</code></td>
+                <td>Ricky</td>
+              </tr>
+              <tr data-pic="ricky">
+                <td><code>#production-control</code></td>
+                <td><code>/production-control</code></td>
+                <td>Ricky</td>
+              </tr>
+              <tr data-pic="ricky">
+                <td><code>#project-cost-management</code></td>
+                <td><code>/project-cost-management</code></td>
+                <td>Ricky</td>
+              </tr>
+              <tr data-pic="ricky">
+                <td><code>#construction</code></td>
+                <td><code>/construction</code></td>
+                <td>Ricky</td>
+              </tr>
+              <tr data-pic="ricky">
+                <td><code>#transaction-controls</code></td>
+                <td><code>/transaction-controls</code></td>
+                <td>Ricky</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
