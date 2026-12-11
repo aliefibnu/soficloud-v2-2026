@@ -55,3 +55,45 @@ You are an expert in TypeScript, Angular, and scalable web application developme
 - Use the `providedIn: 'root'` option for singleton services
 - Prefer the `@Service` decorator over `@Injectable({providedIn: 'root'})` for new singleton services (Angular v22+)
 - Use the `inject()` function instead of constructor injection
+
+## Team Collaboration & Anti-Conflict Rules
+
+- **Do NOT implement another programmer's unbuilt responsibilities:** When working on a task/todo, if a component, service, or feature you need has not been created or completed yet and belongs to another programmer, **do NOT build or edit their files yourself** (to avoid Git merge conflicts).
+- **Use placeholders instead:** Reference the existing placeholder component/contract (for example `<app-dashboard-demo />`, `<app-modal-dialog>`, `<app-tab-group>`, or a minimal local placeholder) and leave the actual implementation to the assigned owner.
+- Only edit files inside your assigned scope unless explicitly instructed by the user.
+
+### Programmers & Task Ownership
+
+#### Alief
+- **Core Infrastructure & Layout (`src/app/core/`):**
+  - `I18nService` & `TranslatePipe` (`src/app/core/i18n/`) — multi-language (`id`, `en`, `ja`, `zh-Hans`, `ar` + RTL) SSR-safe
+  - `HeaderComponent` & `FooterComponent` (`src/app/core/layout/`)
+  - Hash-to-route redirect (`src/app/app.ts`)
+- **Home, Company & Workflow Pages (`src/app/features/home/`, `src/app/features/company/`):**
+  - `HomePage` (`/`) — embeds Gavin's `<app-dashboard-demo />` as a placeholder/contract
+  - `AboutPage` (`/kenali-soficloud`)
+  - `CustomersPage` (`/pelanggan`)
+  - `IndustrySolutionPage` (`/solusi-trading`, `/solusi-jasa`, `/solusi-kustomisasi`)
+  - `IntegrationPage` (`/end-to-end-integration`)
+  - `WorkflowApprovalPage` (`/workflow-approval`)
+
+#### Gavin
+- **Interactive Dashboard Demo (`src/app/features/dashboard-demo/`):**
+  - `DashboardDemoComponent` (`<app-dashboard-demo />`) — migration of `dashboard-demo.js` & `dashboard-demo.css`
+- **Core ERP Module & Control Pages (`src/app/features/modules/`):**
+  - `FinancialPage` (`/financial-management`)
+  - `ProcurementPage` (`/procurement-management`)
+  - `SalesPage` (`/sales-management`)
+  - `InventoryPage` (`/inventory-management`)
+  - `BusinessControlPage` (`/real-time-business-control`)
+
+#### Ricky
+- **Shared UI Primitives (`src/app/shared/ui/`):**
+  - `ModalDialogComponent` (`<app-modal-dialog>`)
+  - `TabGroupComponent` (`<app-tab-group>`)
+- **Operations, Project & Control Pages (`src/app/features/operations/`):**
+  - `ManufacturingPage` (`/manufacturing`)
+  - `ProductionControlPage` (`/production-control`)
+  - `ProjectCostPage` (`/project-cost-management`)
+  - `ConstructionPage` (`/construction`)
+  - `TransactionControlsPage` (`/transaction-controls`)
