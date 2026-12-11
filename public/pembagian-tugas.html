@@ -51,18 +51,6 @@
       word-break: break-word;
     }
 
-    pre {
-      margin: 1rem 0 0;
-      padding: 0.9rem 1rem;
-      border-radius: var(--radius-sm);
-      background: #0f172a;
-      color: #e2e8f0;
-      font-family: var(--font-mono);
-      font-size: 0.82rem;
-      line-height: 1.5;
-      overflow-x: auto;
-    }
-
     .container {
       inline-size: min(1240px, 100% - 2rem);
       margin-inline: auto;
@@ -93,70 +81,6 @@
       margin: 0 0 0.85rem;
       font-size: 1.2rem;
       letter-spacing: -0.01em;
-    }
-
-    details.panel {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      box-shadow: var(--shadow);
-    }
-
-    details.panel > summary {
-      list-style: none;
-      cursor: pointer;
-      padding: 1rem 1.25rem;
-      font-weight: 700;
-      font-size: 0.98rem;
-      display: flex;
-      align-items: center;
-      gap: 0.65rem;
-      user-select: none;
-    }
-
-    details.panel > summary::-webkit-details-marker {
-      display: none;
-    }
-
-    details.panel > summary::before {
-      content: "";
-      inline-size: 0.48rem;
-      block-size: 0.48rem;
-      border-inline-end: 2px solid var(--text-muted);
-      border-block-end: 2px solid var(--text-muted);
-      transform: rotate(-45deg);
-      flex-shrink: 0;
-    }
-
-    @media (prefers-reduced-motion: no-preference) {
-      details.panel > summary::before {
-        transition: transform 0.16s ease;
-      }
-    }
-
-    details.panel[open] > summary::before {
-      transform: rotate(45deg);
-    }
-
-    details.panel > summary:hover {
-      background: var(--surface-muted);
-      border-radius: var(--radius);
-    }
-
-    details.panel[open] > summary:hover {
-      border-end-start-radius: 0;
-      border-end-end-radius: 0;
-    }
-
-    details.panel > summary:focus-visible {
-      outline: 2px solid var(--alief);
-      outline-offset: 2px;
-      border-radius: var(--radius);
-    }
-
-    .panel-body {
-      padding: 1rem 1.25rem 1.25rem;
-      border-block-start: 1px solid var(--border);
     }
 
     .filter-input {
@@ -411,50 +335,6 @@
     <header class="page-header">
       <h1>Pembagian Tugas Migrasi Vanilla JS ke Angular 22 — SOFICloud</h1>
     </header>
-
-    <section class="section" aria-labelledby="phase0-heading">
-      <h2 id="phase0-heading" class="section-title">Fase 0: Setup Fondasi Bersama</h2>
-      <details class="panel" open>
-        <summary>Checklist Setup Awal Sebelum Kerja Paralel</summary>
-        <div class="panel-body">
-          <ul class="checklist">
-            <li>
-              <label>
-                <input type="checkbox">
-                <span>Pindahkan <code>soficloud-v2-2026-bak/dist/assets/</code> dan <code>dist/locales/</code> ke <code>public/</code>.</span>
-              </label>
-            </li>
-            <li>
-              <label>
-                <input type="checkbox">
-                <span>Buat struktur <code>core/</code>, <code>shared/</code>, <code>features/</code> dan daftarkan seluruh lazy-loaded route di <code>src/app/app.routes.ts</code>.</span>
-              </label>
-            </li>
-            <li>
-              <label>
-                <input type="checkbox">
-                <span>Port CSS variables dan base reset dari <code>dist/styles.css</code> ke <code>src/styles.css</code>.</span>
-              </label>
-            </li>
-            <li>
-              <label>
-                <input type="checkbox">
-                <span>Sepakati kontrak <code>&lt;app-dashboard-demo /&gt;</code>, <code>I18nService</code>, <code>ModalDialogComponent</code>, dan <code>TabGroupComponent</code>.</span>
-              </label>
-            </li>
-          </ul>
-          <pre>src/app/
-├── core/
-├── shared/
-└── features/
-    ├── home/
-    ├── company/
-    ├── dashboard-demo/
-    ├── modules/
-    └── operations/</pre>
-        </div>
-      </details>
-    </section>
 
     <section class="section" aria-labelledby="tasks-heading">
       <h2 id="tasks-heading" class="section-title">Pembagian Tugas Tim</h2>
