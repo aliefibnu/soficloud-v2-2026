@@ -1,0 +1,794 @@
+<main id="main" data-page-view="home">
+  <section
+    class="first-industry-hero"
+    id="beranda"
+    [attr.aria-label]="'Pilih solusi industri' | t"
+  >
+    <div class="first-industry-stage">
+      @for (slide of industrySlides; track slide.key; let index = $index) {
+        <section
+          class="first-industry-panel"
+          [id]="'industry-intro-' + slide.key"
+          [attr.data-first-industry-panel]="slide.key"
+          [hidden]="activeIndustryIndex() !== index"
+        >
+          <div class="first-industry-copy">
+            <p class="eyebrow">{{ slide.eyebrow | t }}</p>
+            <h2>{{ slide.title | t }}</h2>
+            <p>{{ slide.description | t }}</p>
+            <a class="button button--primary" [routerLink]="slide.route">
+              {{ 'Pelajari Selengkapnya' | t }}
+            </a>
+          </div>
+          <figure class="first-industry-photo">
+            @if (index === 0) {
+              <img
+                [class]="slide.imageClass"
+                [ngSrc]="slide.image"
+                [alt]="slide.alt | t"
+                [width]="slide.width"
+                [height]="slide.height"
+                priority
+              >
+            } @else {
+              <img
+                [class]="slide.imageClass"
+                [ngSrc]="slide.image"
+                [alt]="slide.alt | t"
+                [width]="slide.width"
+                [height]="slide.height"
+              >
+            }
+          </figure>
+        </section>
+      }
+
+      <div class="first-industry-controls">
+        <label class="first-industry-picker">
+          <select
+            [attr.aria-label]="'Pilih solusi industri' | t"
+            [value]="activeIndustryIndex()"
+            (change)="onIndustrySelect($event)"
+          >
+            @for (slide of industrySlides; track slide.key; let index = $index) {
+              <option [value]="index">{{ slide.selectLabel | t }}</option>
+            }
+          </select>
+        </label>
+        <div class="first-industry-arrows">
+          <button
+            type="button"
+            data-industry-step="-1"
+            [attr.aria-label]="'Solusi industri sebelumnya' | t"
+            (click)="stepIndustry(-1)"
+          >
+            <span aria-hidden="true"></span>
+          </button>
+          <button
+            type="button"
+            data-industry-step="1"
+            [attr.aria-label]="'Solusi industri berikutnya' | t"
+            (click)="stepIndustry(1)"
+          >
+            <span aria-hidden="true"></span>
+          </button>
+        </div>
+        <span class="industry-announcement" aria-live="polite">
+          {{ selectedIndustryLabel() | t }}
+        </span>
+      </div>
+    </div>
+  </section>
+
+  <section class="hero" id="erp-overview" aria-labelledby="hero-title">
+    <div class="hero-intro">
+      <div class="hero-copy container">
+        <p class="eyebrow">{{ 'SOFICLOUD ENTERPRISE RESOURCE PLANNING' | t }}</p>
+        <h1 id="hero-title">
+          {{ 'ERP Terintegrasi untuk Bisnis yang' | t }}
+          <span>{{ 'Terus Bertumbuh' | t }}</span>
+        </h1>
+        <div class="hero-actions">
+          <a class="button button--secondary" routerLink="/kenali-soficloud">
+            {{ 'Kenali SOFICloud' | t }}
+          </a>
+          <a class="button button--primary" routerLink="/" fragment="kontak">
+            {{ 'Kontak Kami' | t }}
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+          </a>
+          <button class="button button--secondary" type="button" (click)="openVideoDialog()">
+            <svg class="play-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="m9 7 8 5-8 5V7Z"/>
+            </svg>
+            {{ 'Lihat Video' | t }}
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <app-dashboard-demo />
+  </section>
+
+  <section class="control-section section-space" id="fitur" aria-labelledby="control-title">
+    <div class="container">
+      <div class="section-heading section-heading--center">
+        <h2 id="control-title">
+          {{ 'Operasional Terhubung,' | t }}<br>
+          <span class="control-title-blue">{{ 'Keputusan Lebih Terarah' | t }}</span>
+        </h2>
+      </div>
+
+      <div class="feature-tabs" role="tablist" [attr.aria-label]="'Kapabilitas SOFICloud' | t">
+        <button
+          #featureTabButton
+          type="button"
+          role="tab"
+          id="feature-tab-1"
+          aria-controls="feature-panel-1"
+          [attr.aria-selected]="activeFeatureTab() === 1"
+          [attr.tabindex]="activeFeatureTab() === 1 ? 0 : -1"
+          (click)="selectFeatureTab(1)"
+          (keydown)="onFeatureTabKeydown($event, 0)"
+        >
+          <span class="feature-tab-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="4" width="18" height="16" rx="3"/>
+              <path d="M3 8h18M7 15l3-3 3 2 4-4"/>
+            </svg>
+          </span>
+          <strong>{{ 'Real-Time Business Control' | t }}</strong>
+        </button>
+
+        <button
+          #featureTabButton
+          type="button"
+          role="tab"
+          id="feature-tab-2"
+          aria-controls="feature-panel-2"
+          [attr.aria-selected]="activeFeatureTab() === 2"
+          [attr.tabindex]="activeFeatureTab() === 2 ? 0 : -1"
+          (click)="selectFeatureTab(2)"
+          (keydown)="onFeatureTabKeydown($event, 1)"
+        >
+          <span class="feature-tab-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="9" y="3" width="6" height="6" rx="1.5"/>
+              <rect x="3" y="15" width="6" height="6" rx="1.5"/>
+              <rect x="15" y="15" width="6" height="6" rx="1.5"/>
+              <path d="M12 9v3m-6 3v-1a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v1"/>
+            </svg>
+          </span>
+          <strong>{{ 'End-to-End Business Integration' | t }}</strong>
+        </button>
+
+        <button
+          #featureTabButton
+          type="button"
+          role="tab"
+          id="feature-tab-3"
+          aria-controls="feature-panel-3"
+          [attr.aria-selected]="activeFeatureTab() === 3"
+          [attr.tabindex]="activeFeatureTab() === 3 ? 0 : -1"
+          (click)="selectFeatureTab(3)"
+          (keydown)="onFeatureTabKeydown($event, 2)"
+        >
+          <span class="feature-tab-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="6" y="5" width="12" height="16" rx="2"/>
+              <rect x="9" y="3" width="6" height="4" rx="1"/>
+              <path d="m9 14 2 2 4-4"/>
+            </svg>
+          </span>
+          <strong>{{ 'Smart Workflow & Approval' | t }}</strong>
+        </button>
+
+        <button
+          #featureTabButton
+          type="button"
+          role="tab"
+          id="feature-tab-4"
+          aria-controls="feature-panel-4"
+          [attr.aria-selected]="activeFeatureTab() === 4"
+          [attr.tabindex]="activeFeatureTab() === 4 ? 0 : -1"
+          (click)="selectFeatureTab(4)"
+          (keydown)="onFeatureTabKeydown($event, 3)"
+        >
+          <span class="feature-tab-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 5v13a2 2 0 0 0 2 2h14M8 15v2m4-5v5m4-8v8m4-12v12"/>
+            </svg>
+          </span>
+          <strong>{{ 'Financial & Cost Intelligence' | t }}</strong>
+        </button>
+      </div>
+
+      <div class="feature-stage">
+        <article
+          class="feature-panel feature-panel--realtime"
+          [class.is-active]="activeFeatureTab() === 1"
+          id="feature-panel-1"
+          role="tabpanel"
+          aria-labelledby="feature-tab-1"
+          [hidden]="activeFeatureTab() !== 1"
+        >
+          <div class="feature-panel-copy">
+            <span class="panel-kicker">{{ 'REAL-TIME BUSINESS CONTROL' | t }}</span>
+            <h3>
+              {{ 'Pantau Kinerja Bisnis' | t }}
+              <span>{{ 'Secara Real-Time' | t }}</span>
+            </h3>
+            <p>{{ 'Sales, cash position, inventory alert, outstanding process, production, project, dan KPI bisnis tersedia dalam satu management view.' | t }}</p>
+            <a routerLink="/real-time-business-control">
+              {{ 'Jelajahi dashboard' | t }} <span>&rarr;</span>
+            </a>
+          </div>
+          <a class="realtime-preview" routerLink="/" fragment="demo-dashboard">
+            <img
+              ngSrc="assets/business-control/executive-dashboard.webp"
+              width="1299"
+              height="768"
+              [alt]="'Buka demo Executive Dashboard SOFICloud dengan ringkasan piutang, kas, dan grafik penjualan' | t"
+            >
+          </a>
+        </article>
+
+        <article
+          class="feature-panel"
+          [class.is-active]="activeFeatureTab() === 2"
+          id="feature-panel-2"
+          role="tabpanel"
+          aria-labelledby="feature-tab-2"
+          [hidden]="activeFeatureTab() !== 2"
+        >
+          <div class="feature-panel-copy">
+            <span class="panel-kicker">{{ 'END-TO-END BUSINESS INTEGRATION' | t }}</span>
+            <h3>
+              {{ 'Seluruh' | t }} <span>{{ 'Proses Bisnis' | t }}</span>
+              {{ 'Terhubung Dalam' | t }} <span>{{ 'Satu Sistem.' | t }}</span>
+            </h3>
+            <p>{{ 'Data mengalir dari Sales ke Procurement, Inventory, Manufacturing, Project, hingga Finance & Accounting tanpa input berulang.' | t }}</p>
+            <a routerLink="/end-to-end-integration">
+              {{ 'Jelajahi integrasi' | t }} <span>&rarr;</span>
+            </a>
+          </div>
+          <div
+            class="feature-visual integration-visual"
+            role="img"
+            [attr.aria-label]="'Delapan modul SOFICloud saling terhubung: Sales dan Order, Procurement, Inventory dan WMS, Manufacturing, Project dan Cost, Finance dan GL, Workflow dan Approval, serta Business Analytics.' | t"
+          >
+            <div class="integration-head">
+              <span>SOFICLOUD / CONNECTED OPERATIONS</span>
+              <strong>One system. Every team.</strong>
+            </div>
+            <div class="integration-map">
+              <div class="integration-column">
+                <div class="integration-module im-sales">
+                  <span class="im-code">SQ / SO</span>
+                  <strong>Sales &amp; Order</strong>
+                  <small>Customer demand</small>
+                </div>
+                <div class="integration-module im-procurement">
+                  <span class="im-code">MPR / PO</span>
+                  <strong>Procurement</strong>
+                  <small>Purchasing</small>
+                </div>
+                <div class="integration-module im-inventory">
+                  <span class="im-code">WH / LOT</span>
+                  <strong>Inventory &amp; WMS</strong>
+                  <small>Stock visibility</small>
+                </div>
+                <div class="integration-module im-manufacturing">
+                  <span class="im-code">BOM / MO</span>
+                  <strong>Manufacturing</strong>
+                  <small>Production control</small>
+                </div>
+              </div>
+              <div class="integration-core">
+                <div class="integration-core-inner">
+                  <span class="integration-core-tag">CONNECTED ERP</span>
+                  <img ngSrc="assets/soficloud-logo.png" alt="" width="981" height="228">
+                  <strong>One shared<br>source of data</strong>
+                  <span class="integration-core-foot">Traceable &middot; Connected</span>
+                </div>
+              </div>
+              <div class="integration-column">
+                <div class="integration-module im-project">
+                  <span class="im-code">BUD / ACT</span>
+                  <strong>Project &amp; Cost</strong>
+                  <small>Budget to actual</small>
+                </div>
+                <div class="integration-module im-finance">
+                  <span class="im-code">AP / AR / GL</span>
+                  <strong>Finance &amp; GL</strong>
+                  <small>Financial control</small>
+                </div>
+                <div class="integration-module im-workflow">
+                  <span class="im-code">APPROVE</span>
+                  <strong>Workflow</strong>
+                  <small>Review &amp; approval</small>
+                </div>
+                <div class="integration-module im-analytics">
+                  <span class="im-code">KPI / BI</span>
+                  <strong>Analytics</strong>
+                  <small>Business insight</small>
+                </div>
+              </div>
+            </div>
+            <div class="integration-footer">
+              <span>FROM TRANSACTION</span>
+              <i aria-hidden="true"></i>
+              <strong>TO DECISION</strong>
+            </div>
+          </div>
+        </article>
+
+        <article
+          class="feature-panel"
+          [class.is-active]="activeFeatureTab() === 3"
+          id="feature-panel-3"
+          role="tabpanel"
+          aria-labelledby="feature-tab-3"
+          [hidden]="activeFeatureTab() !== 3"
+        >
+          <div class="feature-panel-copy">
+            <span class="panel-kicker">{{ 'SMART WORKFLOW & APPROVAL' | t }}</span>
+            <h3>
+              <span>{{ 'Workflow dan Approval' | t }}</span>
+              {{ 'Terstruktur Sesuai Kebijakan Perusahaan.' | t }}
+            </h3>
+            <p>{{ 'Atur hak akses, kewenangan perubahan status, dan urutan persetujuan sesuai kebijakan perusahaan. Pantau posisi approval serta riwayat keputusan, dengan notifikasi email dan WhatsApp sesuai pengaturan.' | t }}</p>
+            <a routerLink="/workflow-approval">
+              {{ 'Lihat kapabilitas' | t }} <span>&rarr;</span>
+            </a>
+          </div>
+          <div
+            class="feature-visual approval-layer-visual"
+            [attr.aria-label]="'Contoh approval berlapis untuk cash advance: Marketing Manager sudah menyetujui, Accounting dan Finance menunggu persetujuan, lalu Director berikutnya.' | t"
+          >
+            <div class="al-header">
+              <span>SOFICLOUD / CASH ADVANCE</span>
+              <strong>Status Approval</strong>
+              <em>REQUEST &middot; CA-2404-0001</em>
+            </div>
+            <div class="al-progress">
+              <div class="al-person is-done">
+                <b>&#10003;</b>
+                <span><strong>Marketing Manager</strong><small>Approved</small></span>
+              </div>
+              <div class="al-connector is-done"></div>
+              <div class="al-person is-current">
+                <b>02</b>
+                <span><strong>Accounting &amp; Finance</strong><small>Waiting Approval</small></span>
+              </div>
+              <div class="al-connector"></div>
+              <div class="al-person">
+                <b>03</b>
+                <span><strong>Director</strong><small>Next Approver</small></span>
+              </div>
+            </div>
+            <div class="al-document">
+              <div class="al-document-head">
+                <span>CASH ADVANCE REQUEST</span>
+                <strong>Business Trip &middot; Jakarta</strong>
+              </div>
+              <div class="al-document-meta">
+                <div><small>Request No.</small><strong>CA-2404-0001</strong></div>
+                <div><small>Status</small><strong>{{ 'Ilustrasi transaksi' | t }}</strong></div>
+                <div><small>Department</small><strong>General</strong></div>
+              </div>
+              <div class="al-document-rows">
+                <span>Hotel Ticket <strong>Rp3.600.000</strong></span>
+                <span>Flight Ticket <strong>Rp4.200.000</strong></span>
+              </div>
+              <div class="al-document-total">
+                <span>Total Request</span>
+                <strong>Rp7.800.000</strong>
+              </div>
+            </div>
+            <div class="al-footer">
+              <span><i></i>Layered approval</span>
+              <span>Document traceability</span>
+              <span>{{ 'Riwayat persetujuan' | t }}</span>
+            </div>
+          </div>
+        </article>
+
+        <article
+          class="feature-panel"
+          [class.is-active]="activeFeatureTab() === 4"
+          id="feature-panel-4"
+          role="tabpanel"
+          aria-labelledby="feature-tab-4"
+          [hidden]="activeFeatureTab() !== 4"
+        >
+          <div class="feature-panel-copy">
+            <span class="panel-kicker">{{ 'FINANCIAL & COST INTELLIGENCE' | t }}</span>
+            <h3>
+              <span>{{ 'Insight Keuangan' | t }}</span>
+              {{ 'Dan Biaya Untuk' | t }}
+              <span>{{ 'Keputusan' | t }}</span>
+              {{ 'Yang Lebih Cerdas.' | t }}
+            </h3>
+            <p>{{ 'Revenue, gross margin, cash flow, AR/AP, inventory value, budget versus actual, cost, dan profitability dapat dianalisa dalam satu financial surface.' | t }}</p>
+            <a routerLink="/" fragment="core-features">
+              {{ 'Lihat kapabilitas' | t }} <span>&rarr;</span>
+            </a>
+          </div>
+          <div
+            class="feature-visual project-finance-visual"
+            [attr.aria-label]="'Contoh dashboard Project Revenue dan Cost Control dengan total budget, actual cost, billed to customer, budget versus actual, dan status portfolio.' | t"
+          >
+            <div class="pf-header">
+              <div>
+                <span>SOFICLOUD / PROJECT COSTING</span>
+                <strong>Project Revenue &amp; Cost Control</strong>
+              </div>
+              <small>JAN &ndash; JUL 2026</small>
+            </div>
+            <div class="pf-kpis">
+              <div><span>TOTAL BUDGET</span><strong>Rp12,62 B</strong></div>
+              <div><span>ACTUAL COST</span><strong>Rp6,56 B</strong></div>
+              <div><span>BILLED</span><strong>Rp6,62 B</strong></div>
+              <div><span>BILLED &minus; COST</span><strong>Rp59,56 M</strong></div>
+            </div>
+            <div class="pf-content">
+              <div class="pf-projects">
+                <div class="pf-box-title">
+                  <span>PROJECT CONTROL</span>
+                  <strong>Budget vs Actual Cost</strong>
+                </div>
+                <div class="pf-row"><span>Hauni Protos</span><i><b style="width:69%"></b></i><strong>68,8%</strong></div>
+                <div class="pf-row"><span>Woodfire LNG</span><i><b style="width:73%"></b></i><strong>73,3%</strong></div>
+                <div class="pf-row"><span>McLaren MCD</span><i><b style="width:42%"></b></i><strong>42,0%</strong></div>
+                <div class="pf-row"><span>Tanggo JBT</span><i><b style="width:42%"></b></i><strong>41,7%</strong></div>
+              </div>
+              <div class="pf-pulse">
+                <span>PORTFOLIO PULSE</span>
+                <strong>Cost Utilization</strong>
+                <div><b>51,99%</b><small>of budget used</small></div>
+                <i><b></b></i>
+                <div class="pf-status">
+                  <span><b>08</b>In Progress</span>
+                  <span><b>04</b>Completed</span>
+                  <span><b>02</b>Not Started</span>
+                </div>
+              </div>
+            </div>
+            <p class="pf-disclaimer">{{ 'Ilustrasi data project · Billed minus actual cost belum mencerminkan laba akhir.' | t }}</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="capabilities section-space" id="core-features" aria-labelledby="capabilities-title">
+    <div class="container">
+      <div class="section-heading section-heading--center">
+        <h2 id="capabilities-title">
+          {{ 'SOFICloud, Software ERP Andal' | t }}
+          <span class="control-title-blue">{{ 'dengan Beragam Fitur Unggulan' | t }}</span>
+        </h2>
+      </div>
+
+      <div class="capability-grid">
+        @for (card of capabilityCards; track card.title) {
+          <article [class]="'capability-card ' + card.toneClass" [attr.id]="card.id ?? null">
+            <span class="feature-tab-icon" aria-hidden="true">
+              @switch (card.iconKey) {
+                @case ('financial') {
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8m-8 4h2m4 0h2m-8 4h2m4 0h2m-8 3h2m4 0h2"/></svg>
+                }
+                @case ('sales') {
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8h12l2 12H4L6 8Z"/><path d="M9 10V6a3 3 0 0 1 6 0v4m-6 5 2 2 4-4"/></svg>
+                }
+                @case ('procurement') {
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2l2.3 10.5h10.8L21 7H6m3 11h.01m7.99 0h.01"/><circle cx="9" cy="19" r="1"/><circle cx="17" cy="19" r="1"/></svg>
+                }
+                @case ('inventory') {
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10 12 4l9 6v10H3V10Zm4 10v-8h10v8M7 16h10"/></svg>
+                }
+                @case ('production') {
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20V9l6 4V8l6 4V4h4l2 16H3Zm4-3h1m3 0h1m3 0h1"/></svg>
+                }
+                @case ('project') {
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2m-13 6h18m-11 0v2h4v-2"/></svg>
+                }
+                @case ('controls') {
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v3"/></svg>
+                }
+                @case ('analytics') {
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4v15a1 1 0 0 0 1 1h15M8 16l4-5 4 2 4-6"/><path d="M17 7h3v3"/></svg>
+                }
+                @case ('security') {
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v5c0 4 3 7.5 8 10 5-2.5 8-6 8-10V6l-8-3Z"/><path d="m9 12 2 2 4-4"/></svg>
+                }
+              }
+            </span>
+            <h3>{{ card.title | t }}</h3>
+            <a [routerLink]="card.route" [fragment]="card.fragment" [attr.aria-label]="card.ariaLabel | t">
+              {{ 'Pelajari Selengkapnya' | t }}
+            </a>
+          </article>
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="why-section section-space section-tint" id="solusi" aria-labelledby="why-title">
+    <div class="container">
+      <div class="section-heading section-heading--center">
+        <h2 id="why-title">
+          {{ 'Mengapa Perusahaan Memilih' | t }}
+          <span class="control-title-blue">SOFICloud?</span>
+        </h2>
+        <p>{{ 'ERP yang matang, terintegrasi, dan siap mendukung pertumbuhan bisnis Anda.' | t }}</p>
+      </div>
+
+      <figure class="why-team">
+        <img
+          ngSrc="assets/why-soficloud/erp-team-review.webp"
+          width="1920"
+          height="724"
+          [alt]="'Tim lintas divisi meninjau rencana pembelian dan produksi di ruang rapat yang menghadap area pabrik' | t"
+        >
+      </figure>
+
+      <div class="reason-grid">
+        @for (reason of reasonItems; track reason.id) {
+          <article [class]="'reason-card ' + reason.toneClass">
+            <h3>
+              <button
+                type="button"
+                class="reason-trigger"
+                aria-haspopup="dialog"
+                aria-controls="why-dialog"
+                (click)="openReason(reason)"
+              >
+                <span class="reason-icon" aria-hidden="true">
+                  @switch (reason.iconKey) {
+                    @case ('1998') {
+                      <svg viewBox="0 0 24 24"><path d="M7 3v3M17 3v3M5 8h14M6 5h12a2 2 0 0 1 2 2v12H4V7a2 2 0 0 1 2-2Z"/><path class="icon-fill" d="M8 12h3v3H8zM13 12h3v3h-3z"/></svg>
+                    }
+                    @case ('proven') {
+                      <svg viewBox="0 0 24 24"><path d="M4 18V8l8-4 8 4v10"/><path d="M7 18v-5h4v5M14 10h3M14 14h3"/><path class="icon-fill" d="M3 18h18v3H3z"/></svg>
+                    }
+                    @case ('modern') {
+                      <svg viewBox="0 0 24 24"><path d="M5 5h14v11H5zM9 20h6M12 16v4"/><path class="icon-fill" d="m8 11 2.2 2.2L16 7.5l1.5 1.5-7.3 7.2L6.5 12.5z"/></svg>
+                    }
+                    @case ('flexible') {
+                      <svg viewBox="0 0 24 24"><path d="M5 7h10M18 7h1M5 12h2M10 12h9M5 17h8M16 17h3"/><path class="icon-fill" d="M15 4h3v6h-3zM7 9h3v6H7zM13 14h3v6h-3z"/></svg>
+                    }
+                    @case ('usable') {
+                      <svg viewBox="0 0 24 24"><path d="M8 9a4 4 0 1 1 8 0M5 20c.5-4 3-6 7-6s6.5 2 7 6"/><path class="icon-fill" d="M10 8h4v2h-4z"/></svg>
+                    }
+                    @case ('modules') {
+                      <svg viewBox="0 0 24 24"><path d="M4 5h6v6H4zM14 5h6v6h-6zM4 15h6v5H4zM14 15h6v5h-6z"/><path class="icon-fill" d="M7 7h1v2H6V8h1zM17 7h1v2h-2V8h1z"/></svg>
+                    }
+                    @case ('support') {
+                      <svg viewBox="0 0 24 24"><path d="M4 13a8 8 0 0 1 16 0M4 13v5h4v-6H4M20 13v5h-4v-6h4M16 20h-4"/><path class="icon-fill" d="M10 19h6v3h-6z"/></svg>
+                    }
+                    @case ('reliable') {
+                      <svg viewBox="0 0 24 24"><path d="m12 3 7 3v5c0 4.5-2.6 8-7 10-4.4-2-7-5.5-7-10V6z"/><path class="icon-fill" d="m8.5 12 2.2 2.2 4.8-5 1.5 1.5-6.3 6.3L7 13.5z"/></svg>
+                    }
+                    @case ('data') {
+                      <svg viewBox="0 0 24 24"><path d="M5 19V9M10 19V5M15 19v-7M20 19V3M3 19h19"/><path class="icon-fill" d="M4 11h2v8H4zM9 7h2v12H9zM14 14h2v5h-2zM19 5h2v14h-2z"/></svg>
+                    }
+                  }
+                </span>
+                <span class="reason-title">{{ reason.title | t }}</span>
+              </button>
+            </h3>
+          </article>
+        }
+      </div>
+
+      <div class="why-actions">
+        <a class="button button--primary" routerLink="/" fragment="kontak">
+          {{ 'Diskusikan Kebutuhan ERP Anda' | t }}
+        </a>
+        <a class="text-link" routerLink="/" fragment="tentang">
+          {{ 'Pelajari SOFICloud' | t }}
+        </a>
+      </div>
+    </div>
+
+    <app-modal-dialog
+      class="why-dialog-host"
+      [open]="selectedReason() !== null"
+      [titleId]="'why-dialog-title'"
+      (closed)="closeReason()"
+    >
+      <div class="why-dialog-head">
+        <h2 id="why-dialog-title">{{ (selectedReason()?.title ?? '') | t }}</h2>
+        <button type="button" (click)="closeReason()">{{ 'Tutup' | t }}</button>
+      </div>
+      <div class="why-dialog-copy" id="why-dialog-copy">
+        @for (paragraph of selectedReason()?.paragraphs ?? []; track paragraph) {
+          <p>{{ paragraph | t }}</p>
+        }
+      </div>
+    </app-modal-dialog>
+  </section>
+
+  <section class="trust-section section-space" id="tentang" aria-labelledby="trust-title">
+    <div class="container">
+      <div class="section-heading section-heading--center section-heading--wide">
+        <h2 id="trust-title">{{ 'Kepercayaan dari Berbagai Industri' | t }}</h2>
+        <p>{{ 'SOFICloud mendukung proses operasional dan keuangan perusahaan di berbagai sektor.' | t }}</p>
+      </div>
+
+      <div
+        class="customer-reels"
+        [class.customer-reels--animated]="canAnimateReels()"
+        [class.customer-reels--paused]="reelsPaused()"
+      >
+        @for (row of customerReelRows; track $index; let rowIndex = $index) {
+          <div
+            class="customer-reel"
+            tabindex="0"
+            role="region"
+            [attr.aria-label]="('Logo pelanggan, baris ' + (rowIndex + 1)) | t"
+          >
+            <div class="customer-reel-track">
+              <ul class="customer-reel-list">
+                @for (logo of row; track logo.src) {
+                  <li
+                    [class.customer-reel-sanipak]="logo.isSanipak"
+                    [style.--logo-size]="logo.size"
+                  >
+                    <img
+                      [class.sanipak-logo]="logo.isSanipak"
+                      [ngSrc]="logo.src"
+                      [alt]="logo.alt"
+                      [width]="logo.width"
+                      [height]="logo.height"
+                    >
+                  </li>
+                }
+              </ul>
+              @if (canAnimateReels()) {
+                @for (copyIndex of [0, 1, 2]; track copyIndex) {
+                  <ul class="customer-reel-list customer-reel-copy" aria-hidden="true">
+                    @for (logo of row; track logo.src) {
+                      <li
+                        [class.customer-reel-sanipak]="logo.isSanipak"
+                        [style.--logo-size]="logo.size"
+                      >
+                        <img
+                          [class.sanipak-logo]="logo.isSanipak"
+                          [ngSrc]="logo.src"
+                          alt=""
+                          [width]="logo.width"
+                          [height]="logo.height"
+                        >
+                      </li>
+                    }
+                  </ul>
+                }
+              }
+            </div>
+          </div>
+        }
+      </div>
+
+      <div class="customer-trust-actions">
+        <a class="button button--primary" routerLink="/pelanggan">
+          {{ 'Lihat Selengkapnya' | t }}
+        </a>
+        <button
+          class="customer-reel-toggle"
+          type="button"
+          [hidden]="!canAnimateReels()"
+          (click)="toggleReelsMotion()"
+        >
+          {{ (reelsPaused() ? 'Putar animasi logo' : 'Jeda animasi logo') | t }}
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <section class="pricing-section section-space" id="harga" aria-labelledby="pricing-title">
+    <div class="container-wide pricing-shell">
+      <div class="pricing-intro">
+        <div class="pricing-copy">
+          <p class="eyebrow">{{ 'HARGA SOFICLOUD' | t }}</p>
+          <h2 id="pricing-title">{{ 'Paket SOFICloud ERP' | t }}</h2>
+          <div class="pricing-rate">
+            <span>{{ 'Mulai dari' | t }}</span>
+            <strong><bdi translate="no">Rp 2.500.000</bdi></strong>
+            <span>{{ 'per bulan' | t }}</span>
+          </div>
+          <p>{{ 'Penawaran disesuaikan dengan modul, jumlah pengguna, dan lingkup implementasi perusahaan Anda.' | t }}</p>
+          <a class="button button--primary" routerLink="/" fragment="kontak">
+            {{ 'Minta Penawaran' | t }} <span aria-hidden="true">&rarr;</span>
+          </a>
+        </div>
+        <figure class="pricing-photo">
+          <img
+            ngSrc="assets/pricing-boardroom.webp"
+            alt=""
+            width="1400"
+            height="954"
+          >
+        </figure>
+      </div>
+      <div class="pricing-details">
+        <h3>{{ 'Yang tersedia dalam paket' | t }}</h3>
+        <dl class="pricing-benefits">
+          @for (benefit of pricingBenefits; track benefit.label) {
+            <div>
+              <dt>{{ benefit.label | t }}</dt>
+              <dd>{{ benefit.value | t }}</dd>
+            </div>
+          }
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact-section section-space" id="kontak" aria-labelledby="contact-title">
+    <div class="container-wide">
+      <div class="contact-shell">
+        <div class="contact-photo-wrap">
+          <img
+            ngSrc="assets/erp-consultation.png"
+            [alt]="'Konsultasi kebutuhan ERP bersama tim profesional SOFICloud' | t"
+            width="1536"
+            height="1024"
+          >
+        </div>
+        <div class="contact-copy">
+          <p class="eyebrow">{{ 'MARI BERDISKUSI' | t }}</p>
+          <h2 id="contact-title">{{ 'Tertarik Dengan SOFICloud ERP?' | t }}</h2>
+          <p>{{ 'SOFICloud siap membantu perusahaan mengelola proses bisnis secara lebih terintegrasi, terkontrol, dan mudah dipantau. Hubungi tim kami untuk berdiskusi mengenai kebutuhan ERP perusahaan Anda.' | t }}</p>
+          <div class="contact-actions">
+            <a class="button button--primary" href="https://wa.me/628117774744">
+              {{ 'Jadwalkan Demo' | t }} <span>&rarr;</span>
+            </a>
+            <a class="button button--secondary" href="mailto:hello@inforsys.co.id">
+              {{ 'Kontak Kami' | t }}
+            </a>
+          </div>
+          <div class="contact-details">
+            <a href="tel:+627784160250"><small>Phone</small><strong>+62 778 416 0250</strong></a>
+            <a href="https://wa.me/628117774744"><small>WhatsApp</small><strong>+62 811 7774 744</strong></a>
+            <a href="mailto:hello@inforsys.co.id"><small>Email</small><strong>hello&#64;inforsys.co.id</strong></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <app-modal-dialog
+    class="video-dialog-host"
+    [open]="videoOpen()"
+    [titleId]="'video-dialog-title'"
+    (closed)="onVideoDialogClosed()"
+  >
+    <button
+      class="dialog-close"
+      type="button"
+      [attr.aria-label]="'Tutup video' | t"
+      (click)="closeVideoDialog()"
+    >
+      &times;
+    </button>
+    <div class="video-frame">
+      <video
+        #videoFrame
+        controls
+        playsinline
+        preload="none"
+        poster="assets/soficloud-brand-film.webp"
+        [attr.aria-label]="'Video pengenalan SOFICloud ERP' | t"
+      >
+        <source src="assets/soficloud-brand-film.mp4" type="video/mp4">
+      </video>
+    </div>
+    <div class="video-dialog-copy">
+      <span>{{ 'VIDEO SOFICLOUD' | t }}</span>
+      <h2 id="video-dialog-title">{{ 'Kenali SOFICloud ERP' | t }}</h2>
+      <p>{{ 'Lihat bagaimana produksi, gudang, proyek, layanan, dan keuangan terhubung di SOFICloud.' | t }}</p>
+    </div>
+  </app-modal-dialog>
+</main>

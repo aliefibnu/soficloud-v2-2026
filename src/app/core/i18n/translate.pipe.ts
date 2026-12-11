@@ -8,7 +8,7 @@ import { I18nService } from './i18n.service';
 export class TranslatePipe implements PipeTransform {
   private readonly i18n = inject(I18nService);
 
-  transform(key: string): string {
-    return this.i18n.translate(key);
+  transform(key: string, isDemoMetric = false): string {
+    return this.i18n.translate(key, isDemoMetric);
   }
 }

@@ -1,0 +1,177 @@
+<a class="skip-link" href="#main">{{ 'Lewati ke konten utama' | t }}</a>
+
+<header class="site-header" [class.is-scrolled]="isScrolled()">
+  <div class="header-inner">
+    <a
+      class="brand brand-image"
+      routerLink="/"
+      [attr.aria-label]="'SOFICloud, kembali ke beranda' | t"
+      (click)="closeAllMenus()"
+    >
+      <img
+        ngSrc="assets/soficloud-logo.png"
+        alt="SOFICloud"
+        width="981"
+        height="228"
+        priority
+      >
+    </a>
+
+    <nav class="desktop-nav" [attr.aria-label]="'Navigasi utama' | t">
+      <a routerLink="/" (click)="closeAllMenus()">{{ 'Beranda' | t }}</a>
+      <button
+        #featuresTrigger
+        class="header-nav-trigger"
+        type="button"
+        [attr.aria-expanded]="activePanel() === 'features'"
+        aria-controls="header-features"
+        (click)="togglePanel('features')"
+      >
+        {{ 'Fitur' | t }} <span class="nav-chevron" aria-hidden="true"></span>
+      </button>
+      <button
+        #solutionsTrigger
+        class="header-nav-trigger"
+        type="button"
+        [attr.aria-expanded]="activePanel() === 'solutions'"
+        aria-controls="header-solutions"
+        (click)="togglePanel('solutions')"
+      >
+        {{ 'Solusi' | t }} <span class="nav-chevron" aria-hidden="true"></span>
+      </button>
+      <a routerLink="/" fragment="harga" (click)="closeAllMenus()">{{ 'Harga' | t }}</a>
+      <a routerLink="/" fragment="kontak" (click)="closeAllMenus()">{{ 'Kontak' | t }}</a>
+    </nav>
+
+    <div class="header-actions">
+      <a
+        class="button button--header"
+        routerLink="/"
+        fragment="kontak"
+        (click)="closeAllMenus()"
+      >
+        {{ 'Jadwalkan Demo' | t }}
+      </a>
+
+      <details
+        class="language-picker"
+        translate="no"
+        [open]="languagePickerOpen()"
+        (toggle)="onLanguageToggle($event)"
+      >
+        <summary #languageSummary [attr.aria-label]="i18n.currentOption().chooserAriaLabel">
+          <img [ngSrc]="i18n.currentOption().flag" alt="" width="20" height="14">
+          <bdi class="language-code">{{ i18n.currentOption().shortLabel }}</bdi>
+          <span class="nav-chevron" aria-hidden="true"></span>
+        </summary>
+        <ul class="language-options" aria-label="Bahasa / Language">
+          @for (item of languages; track item.code) {
+            <li>
+              <button
+                type="button"
+                [lang]="item.code"
+                [attr.aria-pressed]="i18n.language() === item.code"
+                (click)="selectLanguage(item.code)"
+              >
+                <img [ngSrc]="item.flag" alt="" width="20" height="14">
+                <bdi>{{ item.label }}</bdi>
+                <span class="language-check" aria-hidden="true">&#10003;</span>
+              </button>
+            </li>
+          }
+        </ul>
+      </details>
+
+      <p class="language-status" role="status">{{ i18n.errorMessage() ?? '' }}</p>
+
+      <button
+        class="menu-button"
+        type="button"
+        [attr.aria-label]="(mobileNavOpen() ? 'Tutup menu' : 'Buka menu') | t"
+        aria-controls="mobileNav"
+        [attr.aria-expanded]="mobileNavOpen()"
+        (click)="toggleMobileMenu()"
+      >
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+
+  <div class="header-mega" id="header-features" [hidden]="activePanel() !== 'features'">
+    <div class="header-mega-inner">
+      <div class="header-mega-intro">
+        <span class="eyebrow">{{ 'FITUR SOFICLOUD' | t }}</span>
+        <h2>{{ 'Sembilan kapabilitas.' | t }}<br><em>{{ 'Satu sistem terhubung.' | t }}</em></h2>
+        <p>{{ 'Pilih area yang ingin dipelajari. Setiap pilihan membuka halaman fitur atau kartu yang sesuai.' | t }}</p>
+        <a routerLink="/" fragment="core-features" (click)="closeAllMenus()">
+          {{ 'Lihat semua fitur' | t }} <span aria-hidden="true">&rarr;</span>
+        </a>
+      </div>
+      <div class="header-mega-grid">
+        @for (link of featureLinks; track link.title) {
+          <a [routerLink]="link.route" [fragment]="link.fragment" (click)="closeAllMenus()">
+            <strong>{{ link.title | t }}</strong>
+            <small>{{ link.subtitle | t }}</small>
+          </a>
+        }
+      </div>
+    </div>
+  </div>
+
+  <div
+    class="header-mega header-mega--solutions"
+    id="header-solutions"
+    [hidden]="activePanel() !== 'solutions'"
+  >
+    <div class="header-mega-inner">
+      <div class="header-mega-intro">
+        <span class="eyebrow">{{ 'SOLUSI BISNIS' | t }}</span>
+        <h2>{{ 'SOFICloud untuk' | t }}<br><em>{{ 'berbagai model bisnis.' | t }}</em></h2>
+        <p>{{ 'Jelajahi alur yang relevan dengan kegiatan perusahaan Anda.' | t }}</p>
+        <a routerLink="/" fragment="beranda" (click)="closeAllMenus()">
+          {{ 'Lihat semua model bisnis' | t }} <span aria-hidden="true">&rarr;</span>
+        </a>
+      </div>
+      <div class="header-solution-grid">
+        @for (link of solutionLinks; track link.title) {
+          <a [routerLink]="link.route" (click)="closeAllMenus()">
+            <strong>{{ link.title | t }}</strong>
+            <small>{{ link.subtitle | t }}</small>
+          </a>
+        }
+      </div>
+    </div>
+  </div>
+
+  <nav
+    class="mobile-nav"
+    id="mobileNav"
+    [attr.aria-label]="'Navigasi seluler' | t"
+    [hidden]="!mobileNavOpen()"
+  >
+    <a routerLink="/" (click)="closeAllMenus()">{{ 'Beranda' | t }}</a>
+    <details>
+      <summary>{{ 'Fitur' | t }}</summary>
+      <div class="mobile-submenu">
+        @for (link of featureLinks; track link.title) {
+          <a [routerLink]="link.route" [fragment]="link.fragment" (click)="closeAllMenus()">
+            {{ link.title | t }}
+          </a>
+        }
+      </div>
+    </details>
+    <details>
+      <summary>{{ 'Solusi' | t }}</summary>
+      <div class="mobile-submenu">
+        @for (link of solutionLinks; track link.title) {
+          <a [routerLink]="link.route" (click)="closeAllMenus()">{{ link.title | t }}</a>
+        }
+      </div>
+    </details>
+    <a routerLink="/" fragment="harga" (click)="closeAllMenus()">{{ 'Harga' | t }}</a>
+    <a routerLink="/" fragment="kontak" (click)="closeAllMenus()">{{ 'Kontak' | t }}</a>
+    <a class="button" routerLink="/" fragment="kontak" (click)="closeAllMenus()">
+      {{ 'Jadwalkan Demo' | t }}
+    </a>
+  </nav>
+</header>

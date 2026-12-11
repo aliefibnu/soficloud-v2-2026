@@ -1,0 +1,286 @@
+<main id="main" class="e2e-page">
+  <section class="e2e-hero">
+    <div class="container-wide e2e-hero-grid">
+      <div class="e2e-hero-copy">
+        <a class="e2e-back" routerLink="/" fragment="fitur">
+          {{ '← Kembali ke empat kekuatan utama' | t }}
+        </a>
+        <p class="eyebrow">{{ '02 / END-TO-END BUSINESS INTEGRATION' | t }}</p>
+        <h1>
+          {{ 'Dari aktivitas bisnis hingga' | t }}
+          <span>{{ 'laporan keuangan.' | t }}</span>
+        </h1>
+        <p>{{ 'Satu transaksi bergerak ke proses berikutnya. Data penjualan, pembelian, persediaan, produksi, dan proyek terhubung dengan Finance & Accounting sehingga tim bekerja dari sumber informasi yang sama.' | t }}</p>
+        <a class="button button--primary" routerLink="/end-to-end-integration" fragment="e2e-flows">
+          {{ 'Jelajahi alur bisnis' | t }} <span aria-hidden="true">&#8599;</span>
+        </a>
+      </div>
+
+      <div
+        class="e2e-hero-art"
+        role="img"
+        [attr.aria-label]="'Peta integrasi SOFICloud: alur Sales, Procurement, Inventory, Manufacturing, Project menuju akuntansi dan berbagai laporan' | t"
+      >
+        <div class="e2e-art-header">
+          <img ngSrc="assets/soficloud-logo.png" alt="" width="981" height="228" priority>
+          <span>CONNECTED BUSINESS</span>
+          <i aria-hidden="true"></i>
+        </div>
+        <div class="e2e-art-body">
+          <div class="e2e-art-label">OPERATIONS <span>01&mdash;05</span></div>
+          <div class="e2e-art-operations">
+            <div class="e2e-art-tile art-tile-sales"><b>01</b><strong>Sales &amp; Order</strong><small>SQ &middot; SO &middot; Delivery</small></div>
+            <div class="e2e-art-tile art-tile-proc"><b>02</b><strong>Procurement</strong><small>PR &middot; PO &middot; GRN</small></div>
+            <div class="e2e-art-tile art-tile-stock"><b>03</b><strong>Inventory</strong><small>Stock &middot; Movement</small></div>
+            <div class="e2e-art-tile art-tile-mfg"><b>04</b><strong>Manufacturing</strong><small>BOM &middot; MO &middot; Cost</small></div>
+            <div class="e2e-art-tile art-tile-project"><b>05</b><strong>Project &amp; Cost</strong><small>Budget &middot; Actual</small></div>
+          </div>
+          <div class="e2e-art-bridge"><span></span><b>CONNECTED TRANSACTIONS</b><span></span></div>
+          <div class="e2e-art-accounting">
+            <div>
+              <small>ACCOUNTING FOUNDATION</small>
+              <strong>AP &amp; AR <em>&rarr;</em> Journal <em>&rarr;</em> General Ledger</strong>
+            </div>
+            <span aria-hidden="true">&#8599;</span>
+          </div>
+          <div class="e2e-art-outputs">
+            <div><b>FINANCIAL</b><span>Trial Balance &middot; P&amp;L &middot; Balance Sheet &middot; Cash Flow</span></div>
+            <div><b>OPERATIONS</b><span>Order &middot; Stock &middot; Production &middot; Project Reports</span></div>
+          </div>
+        </div>
+        <div class="e2e-art-footer">
+          <span>WORKFLOW &amp; APPROVAL</span>
+          <span>AUDIT TRAIL</span>
+          <span>BUSINESS ANALYTICS</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <nav class="e2e-nav" [attr.aria-label]="'Bagian integrasi' | t">
+    <div class="container-wide">
+      <a routerLink="/end-to-end-integration" fragment="e2e-overview">{{ 'Satu data' | t }}</a>
+      <a routerLink="/end-to-end-integration" fragment="e2e-flows">{{ 'Alur transaksi' | t }}</a>
+      <a routerLink="/end-to-end-integration" fragment="e2e-accounting">{{ 'Dampak akuntansi' | t }}</a>
+      <a routerLink="/end-to-end-integration" fragment="e2e-reporting">{{ 'Laporan' | t }}</a>
+      <a routerLink="/end-to-end-integration" fragment="e2e-reference">{{ 'Peta lengkap' | t }}</a>
+    </div>
+  </nav>
+
+  <section class="e2e-overview section-space" id="e2e-overview">
+    <div class="container-wide e2e-overview-grid">
+      <div>
+        <p class="eyebrow">{{ 'SATU DATA, BANYAK PROSES' | t }}</p>
+        <h2>
+          {{ 'Setiap bagian bergerak dengan' | t }}
+          <span>{{ 'konteks yang sama.' | t }}</span>
+        </h2>
+        <p>{{ 'Dokumen bisnis membawa referensi ke tahap berikutnya. Tim dapat mengikuti asal permintaan, status pesanan, penerimaan, produksi, penagihan, hingga transaksi keuangannya.' | t }}</p>
+      </div>
+      <div class="e2e-overview-points">
+        <article>
+          <b>01</b>
+          <div>
+            <h3>{{ 'Referensi dokumen terhubung' | t }}</h3>
+            <p>{{ 'Order, PO, penerimaan, invoice, dan pembayaran dapat ditelusuri sesuai alurnya.' | t }}</p>
+          </div>
+        </article>
+        <article>
+          <b>02</b>
+          <div>
+            <h3>{{ 'Kontrol lintas bagian' | t }}</h3>
+            <p>{{ 'Workflow dan approval memberi titik pemeriksaan saat dokumen berpindah proses.' | t }}</p>
+          </div>
+        </article>
+        <article>
+          <b>03</b>
+          <div>
+            <h3>{{ 'Angka yang dapat dijelaskan' | t }}</h3>
+            <p>{{ 'Laporan operasional dan akuntansi memiliki transaksi sumber yang jelas.' | t }}</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="e2e-flows section-space" id="e2e-flows">
+    <div class="container-wide">
+      <div class="e2e-heading">
+        <p class="eyebrow">{{ 'DARI PERMINTAAN HINGGA SELESAI' | t }}</p>
+        <h2>{{ 'Tiga alur.' | t }} <span>{{ 'Satu sistem yang terhubung.' | t }}</span></h2>
+        <p>{{ 'Pilih contoh transaksi untuk melihat bagaimana modul saling meneruskan informasi. Setiap tahap memiliki dokumen dan tujuan yang berbeda.' | t }}</p>
+      </div>
+
+      <div class="e2e-flow-tabs" role="tablist" [attr.aria-label]="'Pilih contoh alur bisnis' | t">
+        @for (flow of flowTabs; track flow.key; let index = $index) {
+          <button
+            #e2eTabButton
+            type="button"
+            role="tab"
+            [id]="'e2e-' + flow.key + '-tab'"
+            [attr.aria-controls]="'e2e-' + flow.key + '-panel'"
+            [attr.aria-selected]="activeFlow() === flow.key"
+            [attr.tabindex]="activeFlow() === flow.key ? 0 : -1"
+            (click)="selectFlow(flow.key)"
+            (keydown)="onTabKeydown($event, index)"
+          >
+            {{ flow.number }}
+            <strong>{{ flow.title }}</strong>
+            <small>{{ flow.subtitle | t }}</small>
+          </button>
+        }
+      </div>
+
+      @for (flow of flowTabs; track flow.key) {
+        <article
+          class="e2e-flow-panel"
+          [class.is-active]="activeFlow() === flow.key"
+          [id]="'e2e-' + flow.key + '-panel'"
+          role="tabpanel"
+          [attr.aria-labelledby]="'e2e-' + flow.key + '-tab'"
+          [hidden]="activeFlow() !== flow.key"
+        >
+          <div class="e2e-flow-intro">
+            <span>{{ flow.kicker }}</span>
+            <h3>{{ flow.heading | t }}</h3>
+            <p>{{ flow.description | t }}</p>
+          </div>
+          <div class="e2e-steps">
+            @for (step of flow.steps; track step.number) {
+              <div>
+                <b>{{ step.number }}</b>
+                <strong>{{ step.title }}</strong>
+                <small>{{ step.caption | t }}</small>
+              </div>
+            }
+          </div>
+          <div class="e2e-flow-outcome">
+            <span>{{ 'TERLIHAT DI LAPORAN' | t }}</span>
+            <strong>{{ flow.outcomeTitle }}</strong>
+            <p>{{ flow.outcomeNote | t }}</p>
+          </div>
+        </article>
+      }
+
+      <div class="e2e-project-strip">
+        <span>{{ 'ALUR LAIN YANG TERHUBUNG' | t }}</span>
+        <strong>Project &amp; Cost</strong>
+        <p>{{ 'Budget, procurement, material issue, progress, billing, dan actual cost dapat dipantau melalui referensi project yang sama.' | t }}</p>
+        <a routerLink="/project-cost-management">
+          {{ 'Jelajahi Project & Cost' | t }} <span aria-hidden="true">&#8599;</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="e2e-accounting section-space" id="e2e-accounting">
+    <div class="container-wide">
+      <div class="e2e-heading">
+        <p class="eyebrow">{{ 'DARI TRANSAKSI KE AKUNTANSI' | t }}</p>
+        <h2>{{ 'Operasional berjalan.' | t }} <span>{{ 'Pembukuan mengikuti.' | t }}</span></h2>
+        <p>{{ 'Dokumen yang sudah memenuhi tahap pencatatan menghasilkan dampak akuntansi berdasarkan konfigurasi akun dan kebijakan perusahaan.' | t }}</p>
+      </div>
+
+      <div class="e2e-accounting-map">
+        <div class="e2e-accounting-source">
+          <span>{{ 'DOKUMEN SUMBER' | t }}</span>
+          <strong>Customer Invoice</strong>
+          <strong>Supplier Invoice</strong>
+          <strong>Inventory &amp; Manufacturing</strong>
+          <strong>Receipt &amp; Payment</strong>
+          <small>{{ 'Termasuk General Journal dan adjustment bila diperlukan' | t }}</small>
+        </div>
+        <div class="e2e-accounting-arrow" aria-hidden="true">&rarr;</div>
+        <div class="e2e-accounting-ledger">
+          <span>{{ 'POSTING & PEMETAAN COA' | t }}</span>
+          <strong>{{ 'Jurnal' | t }} <i>&rarr;</i> General Ledger <i>&rarr;</i> Trial Balance</strong>
+          <p>{{ 'Transaksi dapat ditelusuri kembali ke dokumen asal. Koreksi dilakukan melalui proses yang sesuai, dengan jejak perubahan dan otorisasi.' | t }}</p>
+        </div>
+        <div class="e2e-accounting-arrow" aria-hidden="true">&rarr;</div>
+        <div class="e2e-accounting-reports">
+          <span>{{ 'HASIL KEUANGAN' | t }}</span>
+          <strong>{{ 'Laba Rugi' | t }}</strong>
+          <strong>{{ 'Neraca' | t }}</strong>
+          <strong>{{ 'Arus Kas' | t }}</strong>
+          <strong>Subledger AP / AR</strong>
+        </div>
+      </div>
+
+      <div class="e2e-accounting-note">
+        <b>{{ 'Yang penting:' | t }}</b>
+        {{ 'Alur ini menggambarkan hubungan proses dan data. Jenis jurnal, titik posting, pengakuan pendapatan/biaya, serta format laporan disesuaikan dengan implementasi dan kebijakan akuntansi perusahaan.' | t }}
+      </div>
+    </div>
+  </section>
+
+  <section class="e2e-reporting section-space" id="e2e-reporting">
+    <div class="container-wide">
+      <div class="e2e-heading">
+        <p class="eyebrow">{{ 'DARI DATA MENJADI KEPUTUSAN' | t }}</p>
+        <h2>{{ 'Laporan untuk setiap tim,' | t }} <span>{{ 'dalam satu alur data.' | t }}</span></h2>
+        <p>{{ 'Management melihat hasil akhir sekaligus konteks operasional yang membentuknya.' | t }}</p>
+      </div>
+      <div class="e2e-report-grid">
+        <article>
+          <span>{{ '01 / OPERASIONAL' | t }}</span>
+          <h3>{{ 'Yang sedang bergerak' | t }}</h3>
+          <p>{{ 'Open order, outstanding procurement, penerimaan barang, posisi stok, kebutuhan material, progress produksi, dan status project.' | t }}</p>
+          <div>Sales &middot; Procurement &middot; Inventory &middot; Production</div>
+        </article>
+        <article>
+          <span>{{ '02 / KEUANGAN' | t }}</span>
+          <h3>{{ 'Yang sudah tercatat' | t }}</h3>
+          <p>{{ 'Piutang, utang, kas dan bank, General Ledger, Trial Balance, Laba Rugi, Neraca, serta laporan arus kas.' | t }}</p>
+          <div>AR &middot; AP &middot; Cash &amp; Bank &middot; Accounting</div>
+        </article>
+        <article>
+          <span>{{ '03 / MANAJEMEN' | t }}</span>
+          <h3>{{ 'Yang perlu diputuskan' | t }}</h3>
+          <p>{{ 'Dashboard dan analisis membantu membaca tren penjualan, biaya produksi, budget versus actual project, serta transaksi yang membutuhkan perhatian.' | t }}</p>
+          <div>Dashboard &middot; Analytics &middot; Project Control</div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="e2e-reference section-space" id="e2e-reference">
+    <div class="container-wide">
+      <div class="e2e-reference-head">
+        <div>
+          <p class="eyebrow">{{ 'PETA MODUL & FLOW SOFICLOUD' | t }}</p>
+          <h2>{{ 'Lihat hubungan proses' | t }} <span>{{ 'lebih lengkap.' | t }}</span></h2>
+          <p>{{ 'Diagram ini merangkum alur pembelian, produksi, penjualan, General Ledger, dan keluaran laporan sebagai referensi kemampuan produk.' | t }}</p>
+        </div>
+        <a href="assets/integration/soficloud-module-flow.webp" target="_blank" rel="noopener">
+          {{ 'Buka gambar ukuran penuh ↗' | t }}
+        </a>
+      </div>
+      <a
+        class="e2e-reference-image"
+        href="assets/integration/soficloud-module-flow.webp"
+        target="_blank"
+        rel="noopener"
+        [attr.aria-label]="'Buka peta lengkap modul dan flow SOFICloud' | t"
+      >
+        <img
+          ngSrc="assets/integration/soficloud-module-flow.webp"
+          [alt]="'Diagram alur SOFICloud dari purchase requisition, purchase order, goods receipt, manufacturing, sales quotation, sales order, invoice, General Ledger, Trial Balance hingga laporan keuangan' | t"
+          width="1836"
+          height="1041"
+        >
+      </a>
+      <p class="e2e-reference-caption">{{ 'Peta alur referensi SOFICloud · Perbesaran membuka gambar dengan resolusi penuh.' | t }}</p>
+    </div>
+  </section>
+
+  <section class="e2e-close">
+    <div class="container">
+      <p class="eyebrow">END-TO-END BUSINESS INTEGRATION</p>
+      <h2>{{ 'Sambungkan proses.' | t }} <span>{{ 'Pahami hasilnya.' | t }}</span></h2>
+      <p>{{ 'Diskusikan alur transaksi, titik kontrol, dan kebutuhan pelaporan perusahaan Anda bersama tim SOFICloud.' | t }}</p>
+      <a class="button button--primary" routerLink="/" fragment="kontak">
+        {{ 'Jadwalkan Demo' | t }}
+      </a>
+    </div>
+  </section>
+</main>

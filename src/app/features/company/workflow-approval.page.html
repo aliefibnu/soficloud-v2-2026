@@ -1,0 +1,416 @@
+<main id="main" class="wf-page">
+  <section class="wf-hero">
+    <div class="container-wide">
+      <a class="wf-back" routerLink="/" fragment="beranda">
+        {{ '← Kembali ke beranda' | t }}
+      </a>
+      <div class="wf-hero-grid">
+        <div>
+          <p class="eyebrow">WORKFLOW &amp; APPROVAL</p>
+          <h1>
+            {{ 'Kewenangan jelas.' | t }}<br>
+            <span>{{ 'Persetujuan lebih terkendali.' | t }}</span>
+          </h1>
+          <p class="wf-lead">{{ 'SOFICloud membantu perusahaan mengatur akses pengguna dan proses persetujuan transaksi. Tentukan pihak yang berwenang, susun urutan approval, dan telusuri keputusan melalui status serta riwayat persetujuan.' | t }}</p>
+          <div class="wf-actions">
+            <a class="button button--primary" href="https://wa.me/628117774744">
+              {{ 'Jadwalkan Demo' | t }}
+            </a>
+            <a class="wf-text-link" routerLink="/workflow-approval" fragment="wfa-demo">
+              {{ 'Jelajahi kapabilitas' | t }} <span>&darr;</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="wf-hero-visual">
+          <div class="wf-app">
+            <div class="wf-app-bar">
+              <span>SOFICloud <em>/ Cash Advance</em></span>
+              <span class="wf-demo-tag">DEMO VISUAL</span>
+            </div>
+            <div class="wf-app-body">
+              <h2>Status Approval</h2>
+              <ol class="wf-chain">
+                <li class="done"><b>&#10003;</b><div><strong>Marketing Manager</strong><small>Approved</small></div></li>
+                <li class="current"><b>02</b><div><strong>Accounting &amp; Finance</strong><small>Waiting Approval</small></div></li>
+                <li><b>03</b><div><strong>Director</strong><small>Next Approver</small></div></li>
+              </ol>
+              <div class="wf-request">
+                <div class="wf-request-title">
+                  <span>CASH ADVANCE REQUEST</span>
+                  <strong>Business Trip &middot; Jakarta</strong>
+                </div>
+                <div class="wf-request-meta">
+                  <div><small>Request No.</small><strong>CA-2404-0001</strong></div>
+                  <div><small>Department</small><strong>General</strong></div>
+                </div>
+                <div class="wf-line"><span>Hotel Ticket</span><strong>Rp3.600.000</strong></div>
+                <div class="wf-line"><span>Flight Ticket</span><strong>Rp4.200.000</strong></div>
+                <div class="wf-line wf-total"><span>Total Request</span><strong>Rp7.800.000</strong></div>
+              </div>
+              <button
+                type="button"
+                class="wf-text-link"
+                (click)="openDemoTab('history')"
+              >
+                {{ 'Lihat riwayat →' | t }}
+              </button>
+            </div>
+          </div>
+          <div class="wf-visual-note">
+            <span>{{ '✓ Approval berjenjang' | t }}</span>
+            <span>{{ '✓ Riwayat keputusan' | t }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <nav class="wf-section-nav" [attr.aria-label]="'Bagian Workflow dan Approval' | t">
+    <a routerLink="/workflow-approval" fragment="wfa-capabilities">{{ 'Kapabilitas' | t }}</a>
+    <a routerLink="/workflow-approval" fragment="wfa-demo">{{ 'Jelajahi Tampilan' | t }}</a>
+    <a routerLink="/workflow-approval" fragment="wfa-flow">{{ 'Status & Alur' | t }}</a>
+    <a routerLink="/workflow-approval" fragment="wfa-contact">{{ 'Diskusi Kebutuhan' | t }}</a>
+  </nav>
+
+  <section class="wf-section" id="wfa-capabilities">
+    <div class="container-wide">
+      <div class="wf-heading">
+        <p class="eyebrow">{{ 'KONTROL DARI AKSES HINGGA KEPUTUSAN' | t }}</p>
+        <h2>
+          {{ 'Setiap kewenangan' | t }}<br>
+          <span>{{ 'punya pengaturan yang jelas.' | t }}</span>
+        </h2>
+        <p>{{ 'Enam kapabilitas untuk membantu tim menjalankan transaksi sesuai kebijakan perusahaan.' | t }}</p>
+      </div>
+
+      <div class="wf-cap-grid">
+        @for (cap of capabilities; track cap.number) {
+          <article>
+            <div class="wf-cap-top">
+              <span>{{ cap.number }}</span>
+              <img [ngSrc]="cap.icon" alt="" width="80" height="80">
+            </div>
+            <h3>{{ cap.title | t }}</h3>
+            <p>{{ cap.description | t }}</p>
+          </article>
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="wf-section wf-band" id="wfa-demo">
+    <div class="container-wide">
+      <div class="wf-heading">
+        <p class="eyebrow">{{ 'JELAJAHI TAMPILAN' | t }}</p>
+        <h2>{{ 'Dari pengaturan akses' | t }}<br>{{ 'hingga pemberitahuan.' | t }}</h2>
+        <p>{{ 'Pilih area yang ingin Anda lihat. Seluruh data dan pengaturan di bawah merupakan ilustrasi.' | t }}</p>
+      </div>
+
+      <div class="wf-explorer">
+        <div class="wf-tabs" role="tablist" [attr.aria-label]="'Demo visual Workflow dan Approval' | t">
+          @for (tab of explorerTabs; track tab.key; let index = $index) {
+            <button
+              #wfaTabButton
+              type="button"
+              role="tab"
+              [id]="'wf-tab-' + tab.key"
+              [attr.aria-controls]="'wf-panel-' + tab.key"
+              [attr.aria-selected]="activeTab() === tab.key"
+              [attr.tabindex]="activeTab() === tab.key ? 0 : -1"
+              (click)="selectTab(tab.key)"
+              (keydown)="onTabKeydown($event, index)"
+            >
+              <span>{{ tab.number }}</span>{{ tab.label | t }}
+            </button>
+          }
+        </div>
+
+        <div class="wf-demo-label">
+          <span>DEMO VISUAL</span>
+          {{ 'Contoh tampilan · bukan transaksi aktif' | t }}
+        </div>
+
+        <article
+          id="wf-panel-access"
+          role="tabpanel"
+          aria-labelledby="wf-tab-access"
+          [class.is-active]="activeTab() === 'access'"
+          [hidden]="activeTab() !== 'access'"
+        >
+          <div class="wf-demo-intro">
+            <div>
+              <p class="eyebrow">PERMISSION STRATEGY</p>
+              <h3>{{ 'Atur siapa yang dapat melakukan apa.' | t }}</h3>
+            </div>
+            <p>{{ 'Hak akses menu, izin perubahan status, dan urutan approver memiliki pengaturan yang berbeda.' | t }}</p>
+          </div>
+          <div class="wf-permission">
+            <div class="wf-fields">
+              <div><small>Access Group</small><strong>Accounting Manager</strong></div>
+              <div><small>Access Category</small><strong>Transaction</strong></div>
+              <div><small>Access Item</small><strong>Purchase Order</strong></div>
+            </div>
+            <div class="wf-permission-grid">
+              <div>
+                <h4>Form Entry</h4>
+                <div class="wf-checks">
+                  <span>&#9745; Read</span>
+                  <span>&#9745; Add</span>
+                  <span>&#9745; Edit</span>
+                  <span>&#9744; Delete</span>
+                  <span>&#9745; Print</span>
+                  <span>&#9745; Export</span>
+                </div>
+              </div>
+              <div>
+                <h4>{{ 'Izin perubahan status' | t }}</h4>
+                <div class="wf-checks">
+                  <span>&#9745; Entry&ndash;Confirm</span>
+                  <span>&#9745; Run&ndash;Revise</span>
+                  <span>&#9744; Entry&ndash;Verify</span>
+                  <span>&#9744; Run&ndash;Cancel</span>
+                </div>
+              </div>
+              <div>
+                <h4>{{ 'Rentang nominal' | t }}</h4>
+                <div class="wf-range">
+                  <span>Amount From<strong>Rp0</strong></span>
+                  <span>Amount To<strong>Rp10.000.000</strong></span>
+                </div>
+              </div>
+            </div>
+            <p class="wf-note">{{ 'Contoh pengaturan. Checkbox dan batas nominal adalah ilustrasi, bukan kebijakan yang berlaku untuk seluruh perusahaan.' | t }}</p>
+          </div>
+          <div class="wf-tip">
+            <strong>{{ 'Kontrol sesuai kebutuhan' | t }}</strong>
+            <p>{{ 'Sesuaikan kewenangan per Access Group dan item transaksi, lalu tetapkan urutan pengguna pada Approval Sequence.' | t }}</p>
+          </div>
+        </article>
+
+        <article
+          id="wf-panel-status"
+          role="tabpanel"
+          aria-labelledby="wf-tab-status"
+          [class.is-active]="activeTab() === 'status'"
+          [hidden]="activeTab() !== 'status'"
+        >
+          <div class="wf-demo-intro">
+            <div>
+              <p class="eyebrow">APPROVAL STATUS TRACKING</p>
+              <h3>{{ 'Ketahui posisi dokumen saat ini.' | t }}</h3>
+            </div>
+            <p>{{ 'Marketing Manager telah menyetujui. Dokumen sedang menunggu Accounting & Finance, lalu dilanjutkan ke Director sesuai urutan.' | t }}</p>
+          </div>
+          <div class="wf-status-layout">
+            <div class="wf-status-document">
+              <ol class="wf-chain">
+                <li class="done"><b>&#10003;</b><div><strong>Marketing Manager</strong><small>Approved</small></div></li>
+                <li class="current"><b>02</b><div><strong>Accounting &amp; Finance</strong><small>Waiting Approval</small></div></li>
+                <li><b>03</b><div><strong>Director</strong><small>Next Approver</small></div></li>
+              </ol>
+              <div class="wf-request">
+                <div class="wf-request-title">
+                  <span>CASH ADVANCE REQUEST</span>
+                  <strong>Business Trip &middot; Jakarta</strong>
+                </div>
+                <div class="wf-request-meta">
+                  <div><small>Request No.</small><strong>CA-2404-0001</strong></div>
+                  <div><small>Department</small><strong>General</strong></div>
+                </div>
+                <div class="wf-line"><span>Hotel Ticket</span><strong>Rp3.600.000</strong></div>
+                <div class="wf-line"><span>Flight Ticket</span><strong>Rp4.200.000</strong></div>
+                <div class="wf-line wf-total"><span>Total Request</span><strong>Rp7.800.000</strong></div>
+              </div>
+            </div>
+            <aside class="wf-context">
+              <span>{{ 'POSISI SAAT INI' | t }}</span>
+              <h4>Accounting &amp; Finance</h4>
+              <p>Waiting Approval</p>
+              <hr>
+              <span>{{ 'LANGKAH BERIKUTNYA' | t }}</span>
+              <h4>Director</h4>
+              <p>Next Approver</p>
+              <button class="wf-text-link" type="button" (click)="openDemoTab('history')">
+                {{ 'Lihat riwayat →' | t }}
+              </button>
+            </aside>
+          </div>
+        </article>
+
+        <article
+          id="wf-panel-history"
+          role="tabpanel"
+          aria-labelledby="wf-tab-history"
+          [class.is-active]="activeTab() === 'history'"
+          [hidden]="activeTab() !== 'history'"
+        >
+          <div class="wf-demo-intro">
+            <div>
+              <p class="eyebrow">APPROVAL HISTORY</p>
+              <h3>{{ 'Telusuri keputusan beserta catatannya.' | t }}</h3>
+            </div>
+            <p>{{ 'Identitas pemberi persetujuan, waktu, status, dan catatan membantu pemeriksaan serta tindak lanjut transaksi.' | t }}</p>
+          </div>
+          <div class="wf-status-layout">
+            <div>
+              <div class="wf-request">
+                <div class="wf-request-title">
+                  <span>CASH ADVANCE REQUEST</span>
+                  <strong>Business Trip &middot; Jakarta</strong>
+                </div>
+                <div class="wf-request-meta">
+                  <div><small>Request No.</small><strong>CA-2404-0001</strong></div>
+                  <div><small>Department</small><strong>General</strong></div>
+                </div>
+                <div class="wf-line"><span>Hotel Ticket</span><strong>Rp3.600.000</strong></div>
+                <div class="wf-line"><span>Flight Ticket</span><strong>Rp4.200.000</strong></div>
+                <div class="wf-line wf-total"><span>Total Request</span><strong>Rp7.800.000</strong></div>
+              </div>
+              <p class="wf-note">{{ 'CA-2404-0001 · Ilustrasi tampilan. Identitas menggunakan jabatan dan waktu bersifat contoh.' | t }}</p>
+            </div>
+            <aside class="wf-history-box">
+              <h4>{{ 'Riwayat & posisi approval' | t }}</h4>
+              <ol class="wf-history">
+                <li>
+                  <span class="wf-history-mark">&#10003;</span>
+                  <div>
+                    <small>{{ '09.10 · Contoh waktu' | t }}</small>
+                    <h4>Marketing Manager</h4>
+                    <b>Approved</b>
+                    <p>{{ 'Perjalanan dinas sesuai kebutuhan kegiatan.' | t }}</p>
+                  </div>
+                </li>
+                <li class="waiting">
+                  <span class="wf-history-mark">02</span>
+                  <div>
+                    <small>{{ 'Posisi saat ini' | t }}</small>
+                    <h4>Accounting &amp; Finance</h4>
+                    <b>Waiting Approval</b>
+                    <p>{{ 'Menunggu peninjauan rincian biaya.' | t }}</p>
+                  </div>
+                </li>
+                <li class="next">
+                  <span class="wf-history-mark">03</span>
+                  <div>
+                    <small>{{ 'Level berikutnya' | t }}</small>
+                    <h4>Director</h4>
+                    <b>Next Approver</b>
+                    <p>{{ 'Tindakan mengikuti urutan persetujuan.' | t }}</p>
+                  </div>
+                </li>
+              </ol>
+            </aside>
+          </div>
+        </article>
+
+        <article
+          id="wf-panel-notification"
+          role="tabpanel"
+          aria-labelledby="wf-tab-notification"
+          [class.is-active]="activeTab() === 'notification'"
+          [hidden]="activeTab() !== 'notification'"
+        >
+          <div class="wf-demo-intro">
+            <div>
+              <p class="eyebrow">EMAIL &amp; WHATSAPP</p>
+              <h3>{{ 'Pihak terkait menerima informasi tindak lanjut.' | t }}</h3>
+            </div>
+            <p>{{ 'Pengiriman mengikuti pengaturan notifikasi. Pesan mengarahkan pengguna ke detail transaksi di SOFICloud sesuai otorisasi.' | t }}</p>
+          </div>
+          <div class="wf-messages">
+            <div class="wf-message wf-email">
+              <div class="wf-message-channel"><b aria-hidden="true">&#9993;</b><strong>Email Notification</strong></div>
+              <div class="wf-message-body">
+                <small>{{ 'SOFICloud · Contoh pesan' | t }}</small>
+                <h4>Approval Cash Advance &middot; CA-2404-0001</h4>
+                <p>
+                  {{ 'Permintaan perjalanan dinas ke Jakarta sebesar' | t }}
+                  <strong>Rp7.800.000</strong>
+                  {{ 'menunggu peninjauan Accounting & Finance.' | t }}
+                </p>
+                <p>{{ 'Silakan buka detail transaksi untuk melakukan tindak lanjut sesuai kewenangan Anda.' | t }}</p>
+                <button type="button" (click)="openDemoTab('status')">
+                  {{ 'Buka transaksi demo →' | t }}
+                </button>
+              </div>
+            </div>
+            <div class="wf-message wf-wa">
+              <div class="wf-message-channel"><b aria-hidden="true">&#8599;</b><strong>WhatsApp Notification</strong></div>
+              <div class="wf-message-body">
+                <small>{{ 'SOFICloud Administrator · Contoh pesan' | t }}</small>
+                <h4>{{ 'Transaksi CA-2404-0001' | t }}</h4>
+                <p>
+                  Status: <strong>Waiting Approval</strong><br>
+                  {{ 'Keperluan: Business Trip Jakarta' | t }}<br>
+                  Total: <strong>Rp7.800.000</strong>
+                </p>
+                <p>{{ 'Detail transaksi tersedia di SOFICloud. Akses mengikuti otorisasi pengguna.' | t }}</p>
+                <button type="button" (click)="openDemoTab('status')">
+                  {{ 'Buka transaksi demo →' | t }}
+                </button>
+              </div>
+            </div>
+          </div>
+          <div class="wf-template-row">
+            <span>{{ 'Template approval' | t }}</span>
+            <span>{{ 'Perubahan status' | t }}</span>
+            <span>{{ 'Penolakan melalui email' | t }}</span>
+            <span>{{ 'Pemberitahuan proses berikutnya' | t }}</span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="wf-section" id="wfa-flow">
+    <div class="container-wide wf-flow-grid">
+      <div>
+        <p class="eyebrow">{{ 'STATUS TRANSAKSI & LEVEL APPROVAL' | t }}</p>
+        <h2>{{ 'Alur mengikuti' | t }}<br><span>{{ 'konfigurasi transaksi.' | t }}</span></h2>
+        <p>{{ 'Status transaksi menunjukkan posisi proses dokumen. Level approval menunjukkan urutan pihak yang memberi persetujuan. Keduanya diatur sesuai kewenangan perusahaan.' | t }}</p>
+        <p>{{ 'Revise, Pending, Verify, dan Cancel tersedia sesuai izin; setiap dokumen tidak harus melewati seluruh pilihan tersebut.' | t }}</p>
+      </div>
+      <div class="wf-flow-card">
+        <span class="wf-demo-tag">{{ 'DIAGRAM ILUSTRASI' | t }}</span>
+        <h3>{{ 'Contoh jalur utama' | t }}</h3>
+        <ol class="wf-status-flow">
+          <li>Entry</li>
+          <li>Confirm</li>
+          <li>Running</li>
+          <li>Close</li>
+        </ol>
+        <div class="wf-options">
+          <span>Verify</span>
+          <span>Revise</span>
+          <span>Pending</span>
+          <span>Cancel</span>
+        </div>
+        <p class="wf-note">{{ 'Pilihan tambahan sesuai izin. Alur mengikuti konfigurasi transaksi.' | t }}</p>
+        <div class="wf-flow-divider"></div>
+        <h3>{{ 'Contoh urutan approver' | t }}</h3>
+        <div class="wf-levels">
+          <span><b>01</b>Marketing Manager</span>
+          <span><b>02</b>Accounting &amp; Finance</span>
+          <span><b>03</b>Director</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wf-closing" id="wfa-contact">
+    <div class="container">
+      <p class="eyebrow">WORKFLOW &amp; APPROVAL TERSTRUKTUR</p>
+      <h2>{{ 'Sesuaikan pengendalian' | t }}<br>{{ 'dengan kebijakan perusahaan Anda.' | t }}</h2>
+      <p>{{ 'Diskusikan hak akses, kewenangan transaksi, urutan approval, serta kebutuhan notifikasi bersama tim SOFICloud.' | t }}</p>
+      <div class="wf-actions">
+        <a class="button button--primary" href="https://wa.me/628117774744">
+          {{ 'Jadwalkan Demo' | t }}
+        </a>
+        <a class="button button--secondary" href="mailto:hello@inforsys.co.id">
+          {{ 'Diskusikan Kebutuhan' | t }}
+        </a>
+      </div>
+    </div>
+  </section>
+</main>

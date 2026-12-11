@@ -17,11 +17,20 @@ describe('App', () => {
     expect(app).toBeTruthy();
   });
 
-  it('should render header and footer', async () => {
+  it('should render header and footer and toggle mega menu', async () => {
     const fixture = TestBed.createComponent(App);
     await fixture.whenStable();
     const compiled = fixture.nativeElement as HTMLElement;
     expect(compiled.querySelector('app-header')).toBeTruthy();
     expect(compiled.querySelector('app-footer')).toBeTruthy();
+
+    const featuresTrigger = compiled.querySelector('[aria-controls="header-features"]') as HTMLButtonElement;
+    const featuresPanel = compiled.querySelector('#header-features') as HTMLElement;
+    expect(featuresPanel.hidden).toBe(true);
+
+    featuresTrigger.click();
+    fixture.detectChanges();
+    expect(featuresPanel.hidden).toBe(false);
+    expect(featuresTrigger.getAttribute('aria-expanded')).toBe('true');
   });
 });
