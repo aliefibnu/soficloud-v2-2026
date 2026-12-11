@@ -10,7 +10,11 @@
     "serve:ssr:soficloud-v2-2026": "node dist/soficloud-v2-2026/server/server.mjs"
   },
   "private": true,
-  "packageManager": "npm@12.2.2",
+  "packageManager": "npm@10.9.2",
+  "engines": {
+    "node": "^22.22.3 || ^24.15.0 || >=26.0.0",
+    "npm": ">=10.0.0"
+  },
   "dependencies": {
     "@angular/common": "^22.0.0",
     "@angular/compiler": "^22.0.0",

@@ -57,3 +57,14 @@ Angular CLI does not come with an end-to-end testing framework by default. You c
 ## Additional Resources
 
 For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+
+## Deploying to Cloudflare Pages
+
+Node.js and npm compatibility for Cloudflare Pages is pinned via `.nvmrc`, `.node-version` (`22.22.3`), and `package.json` (`packageManager` and `engines`).
+
+- **Build command:** `npm run build`
+- **Build output directory:** `dist/soficloud-v2-2026/browser`
+- **Environment variables (Build):**
+  - `NODE_VERSION`: `22.22.3` (optional if `.nvmrc` / `.node-version` is detected automatically by the Cloudflare Pages build image)
+
+> Note: `angular.json` currently retains `"outputMode": "server"` (Node/Express SSR via `src/server.ts`). If deploying purely as static assets on Cloudflare Pages without an edge SSR adapter, change `"outputMode"` to `"static"` in `angular.json` or deploy with a Cloudflare Workers/Pages Functions adapter.
